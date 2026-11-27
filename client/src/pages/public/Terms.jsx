@@ -72,6 +72,12 @@ const Terms = () => {
         <div className="absolute -bottom-28 -left-20 h-80 w-80 rounded-full bg-amber-500/10 blur-3xl" />
 
         <div className="relative mx-auto max-w-7xl">
+          <div role="note" className="mb-8 max-w-3xl rounded-xl border border-amber-300 bg-amber-50 p-5 text-sm leading-6 text-amber-950">
+            <strong className="block">Important: this is a fictional educational portfolio project.</strong>
+            Paramount Digital Bank is not a bank, lender, payment provider, or licensed financial institution.
+            It is not affiliated with any real financial institution. All accounts, balances, customers,
+            transfers, and transactions are simulated. Never enter real credentials or personal/financial information.
+          </div>
           <div className="mb-6 flex items-center gap-2 text-sm text-amber-300">
             <FileText size={18} />
             <span>Legal Information</span>

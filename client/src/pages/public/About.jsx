@@ -19,33 +19,33 @@ const values = [
     icon: ShieldCheck,
     title: "Trust & Security",
     description:
-      "We prioritize the safety of your money and personal information through secure banking practices.",
+      "This project demonstrates security concepts such as authentication, role-based access, and protected workflows using test data.",
   },
   {
     icon: HeartHandshake,
     title: "Customer First",
     description:
-      "Our customers are at the heart of everything we do. We aim to make every banking experience simple.",
+      "The application is designed to demonstrate clear, role-specific user journeys.",
   },
   {
     icon: TrendingUp,
     title: "Innovation",
     description:
-      "We embrace modern technology to make banking more convenient, accessible, and efficient.",
+      "The project uses modern web technologies to demonstrate a responsive banking-style interface.",
   },
   {
     icon: Users,
     title: "Transparency",
     description:
-      "We believe in honest communication, responsible banking, and building long-term relationships.",
+      "The project clearly distinguishes simulated records from real financial services.",
   },
 ];
 
 const features = [
-  "Convenient digital banking experience",
-  "Secure account and transaction management",
-  "Dedicated customer support",
-  "Simple and transparent banking services",
+  "Responsive banking-style interface",
+  "Role-based account and transaction workflows",
+  "Demonstration enquiry workflow",
+  "Clear simulated application journeys",
 ];
 
 export default function About() {
@@ -58,19 +58,19 @@ export default function About() {
 
         <div className="relative mx-auto max-w-7xl">
           <p className="mb-5 font-semibold uppercase tracking-[0.25em] text-amber-400">
-            About Paramount Bank
+            About This Project
           </p>
 
           <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-6xl">
-            Banking Built on <span className="text-amber-400">Trust.</span>
+            A Banking Workflow <span className="text-amber-400">Simulation.</span>
             <br />
             Designed for Your Future.
           </h1>
 
           <p className="mt-7 max-w-2xl text-base leading-8 text-slate-300 md:text-lg">
-            We believe banking should be simple, secure, and accessible.
-            Paramount Bank aims to bring convenience and confidence to your
-            everyday financial journey.
+            This portfolio project demonstrates how a digital banking interface can be structured.
+            Paramount Digital Bank is a fictional educational application built to demonstrate
+            common account and transaction workflows using sample data.
           </p>
 
           <div className="mt-9">
@@ -78,7 +78,7 @@ export default function About() {
               to="/contact"
               className="inline-flex items-center gap-2 rounded-lg bg-amber-500 px-7 py-3.5 font-semibold text-white transition hover:bg-amber-600"
             >
-              Get in Touch <ArrowRight size={18} />
+              Project Enquiry <ArrowRight size={18} />
             </Link>
           </div>
         </div>
@@ -89,24 +89,25 @@ export default function About() {
         <div className="mx-auto grid max-w-7xl items-center gap-14 md:grid-cols-2">
           <div>
             <p className="mb-4 font-semibold uppercase tracking-widest text-amber-600">
-              Who We Are
+              Project Overview
             </p>
 
             <h2 className="text-3xl font-bold leading-tight text-[#071b33] md:text-4xl">
-              Making Banking Simpler for Everyone
+              A Full-Stack Portfolio Application
             </h2>
 
             <p className="mt-6 leading-8 text-slate-600">
-              Paramount Bank is a modern banking platform designed to make
-              essential banking services convenient and accessible. From
-              managing accounts to tracking transactions, our goal is to
-              provide a smooth digital banking experience.
+              Paramount Digital Bank is a fictional educational application.
+              It demonstrates account management, simulated transfers,
+              transaction history, approvals, and administrative workflows
+              using sample data only.
             </p>
 
             <p className="mt-4 leading-8 text-slate-600">
-              We focus on customer convenience, responsible banking practices,
-              and technology-driven solutions that help customers manage
-              their financial activities with confidence.
+              The project showcases full-stack engineering concepts including
+              authentication, role-based authorization, input validation,
+              audit logs, and responsive user interfaces. It is not affiliated
+              with any real bank or financial institution.
             </p>
 
             <div className="mt-8 space-y-4">
@@ -154,7 +155,7 @@ export default function About() {
               Mission & Vision
             </h2>
             <p className="mt-4 leading-7 text-slate-600">
-              Our purpose is to create a banking experience that puts
+              The project goal is to create a banking-style application that demonstrates
               convenience, trust, and customer needs first.
             </p>
           </div>
@@ -170,7 +171,7 @@ export default function About() {
               </h3>
 
               <p className="mt-4 leading-8 text-slate-600">
-                To make everyday banking simpler and more convenient through
+                To demonstrate common banking workflows through
                 customer-focused services, secure processes, and accessible
                 digital solutions.
               </p>
@@ -186,7 +187,7 @@ export default function About() {
               </h3>
 
               <p className="mt-4 leading-8 text-slate-600">
-                To build a trusted, technology-driven banking platform where
+                To build a technology-driven portfolio application where
                 customers can manage their financial needs with confidence and
                 ease.
               </p>
@@ -249,30 +250,30 @@ export default function About() {
             </p>
 
             <h2 className="text-3xl font-bold leading-tight md:text-4xl">
-              Banking with Confidence and Care
+              Security Concepts in the Demo
             </h2>
 
             <p className="mt-6 leading-8 text-slate-300">
-              Protecting customer information and maintaining secure banking
+              Demonstrating authentication, role-based access, and protected application workflows
               operations are important priorities. We aim to provide a
-              dependable environment for managing your banking activities.
+              sample data in a controlled educational environment.
             </p>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2">
             <div className="rounded-xl border border-white/10 bg-white/5 p-6">
               <LockKeyhole size={32} className="text-amber-400" />
-              <h3 className="mt-5 text-lg font-semibold">Secure Banking</h3>
+              <h3 className="mt-5 text-lg font-semibold">Security Demonstration</h3>
               <p className="mt-2 text-sm leading-6 text-slate-400">
-                Security-focused banking processes.
+                Example authentication and access-control workflows.
               </p>
             </div>
 
             <div className="rounded-xl border border-white/10 bg-white/5 p-6">
               <Headphones size={32} className="text-amber-400" />
-              <h3 className="mt-5 text-lg font-semibold">Customer Support</h3>
+              <h3 className="mt-5 text-lg font-semibold">Enquiry Workflow</h3>
               <p className="mt-2 text-sm leading-6 text-slate-400">
-                Customer assistance is an important part of our approach.
+                A sample enquiry workflow demonstrates form handling and review.
               </p>
             </div>
           </div>
@@ -283,12 +284,12 @@ export default function About() {
       <section className="px-6 py-20 text-center md:py-24">
         <div className="mx-auto max-w-3xl">
           <h2 className="text-3xl font-bold text-[#071b33] md:text-4xl">
-            Let's Build a Better Banking Experience Together
+            Explore the Project
           </h2>
 
           <p className="mt-5 leading-7 text-slate-600">
-            Explore our banking services or get in touch to learn more about
-            Paramount Bank.
+            Explore the application modules and learn more about
+            this educational project.
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-4">

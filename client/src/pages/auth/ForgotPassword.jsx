@@ -38,6 +38,10 @@ const ForgotPassword = () => {
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-50 p-4">
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-xl">
+        <div role="note" className="mb-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-left text-xs leading-5 text-amber-950">
+          <strong className="block">Educational portfolio demo — not a real financial institution.</strong>
+          Use test accounts only. Never enter real banking credentials, OTPs, PINs, card details, or identity information.
+        </div>
         <div className="mb-7 text-center">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-600 text-2xl font-bold text-white">
             P

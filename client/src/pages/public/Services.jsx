@@ -17,58 +17,58 @@ import { Link } from "react-router-dom";
 const services = [
   {
     icon: Wallet,
-    title: "Savings Account",
+    title: "Sample Account Management",
     description:
-      "Manage your everyday savings with convenient account access and a clear view of your available balance.",
+      "View fictional account records and simulated balances in the customer dashboard.",
     features: ["Account balance overview", "Transaction tracking", "Easy account access"],
   },
   {
     icon: Landmark,
-    title: "Current Account",
+    title: "Sample Account Records",
     description:
-      "A banking account option designed for customers who need to manage regular financial transactions.",
+      "Explore account categories and sample account-management workflows.",
     features: ["Account management", "Transaction records", "Convenient banking"],
   },
   {
     icon: ArrowLeftRight,
-    title: "Money Transfers",
+    title: "Simulated Transfers",
     description:
-      "Transfer funds between eligible bank accounts through a simple and convenient digital experience.",
+      "Explore a simulated transfer flow using fictional accounts and sample balances.",
     features: ["Account-to-account transfers", "Beneficiary management", "Transfer history"],
   },
   {
     icon: CreditCard,
-    title: "Debit Card Services",
+    title: "Illustrative Card UI",
     description:
-      "Explore debit card-related banking services and manage your card requirements through the bank.",
+      "View a sample card-related interface. No real cards or payment services are provided.",
     features: ["Card service information", "Convenient payments", "Card assistance"],
   },
   {
     icon: Smartphone,
-    title: "Online Banking",
+    title: "Role-Based Dashboards",
     description:
-      "Access important banking features through a convenient online banking experience.",
+      "Explore separate simulated dashboards for administrator, employee, and customer roles.",
     features: ["Online account access", "Digital transactions", "Customer dashboard"],
   },
   {
     icon: History,
     title: "Transaction History",
     description:
-      "Review your account activity and keep track of your financial transactions.",
+      "Review sample transaction records, filters, and transaction details.",
     features: ["Transaction records", "Credit and debit details", "Transaction filters"],
   },
   {
     icon: ShieldCheck,
-    title: "Secure Banking",
+    title: "Authentication & Access Control",
     description:
-      "Banking processes designed with account security and responsible access management in mind.",
+      "Demonstrate login, role-based authorization, CSRF protection, and protected application routes.",
     features: ["Protected account access", "Role-based access", "Secure authentication"],
   },
   {
     icon: Users,
     title: "Account Management",
     description:
-      "View your banking information and manage supported account-related activities.",
+      "Explore sample account information, profile settings, and supported workflows.",
     features: ["Account information", "Profile management", "Account activity"],
   },
 ];
@@ -83,17 +83,16 @@ export default function Services() {
 
         <div className="relative mx-auto max-w-7xl">
           <p className="mb-5 font-semibold uppercase tracking-[0.25em] text-amber-400">
-            Our Banking Services
+            Simulated Application Modules
           </p>
 
           <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-6xl">
-            Banking Services for Your{" "}
-            <span className="text-amber-400">Everyday Needs.</span>
+            Banking Workflows for{" "}
+            <span className="text-amber-400">Portfolio Demonstration.</span>
           </h1>
 
           <p className="mt-7 max-w-2xl text-base leading-8 text-slate-300 md:text-lg">
-            Discover convenient banking features designed to help you manage
-            accounts, transfer funds, and stay informed about your finances.
+            Explore a full-stack educational application demonstrating account management, simulated transfers, and transaction history.
           </p>
 
           <div className="mt-9 flex flex-wrap gap-4">
@@ -101,7 +100,7 @@ export default function Services() {
               to="/login/customer"
               className="inline-flex items-center gap-2 rounded-lg bg-amber-500 px-7 py-3.5 font-semibold text-white transition hover:bg-amber-600"
             >
-              Customer Login <ArrowRight size={18} />
+              Demo Customer Login <ArrowRight size={18} />
             </Link>
 
             <Link
@@ -123,12 +122,12 @@ export default function Services() {
             </p>
 
             <h2 className="text-3xl font-bold text-[#071b33] md:text-4xl">
-              Explore Our Banking Services
+              Explore Simulated Application Modules
             </h2>
 
             <p className="mt-4 leading-7 text-slate-600">
-              Find banking features that help make your everyday financial
-              activities more convenient.
+              Review the sample features included in this educational
+              portfolio application.
             </p>
           </div>
 

@@ -1,5 +1,7 @@
 # Paramount Bank deployment checklist
 
+> **Public deployment safety notice:** This deployment is for an educational software portfolio demonstration only. The application is not a real financial institution and must never collect real customer credentials, identity documents, or financial information. Use fictional test accounts and test data only. Do not describe it as a production banking service.
+
 ## Before pushing
 - Keep `.env`, `.env.local`, `node_modules`, build output and uploaded customer documents out of Git (`.gitignore` already does).
 - **Rotate** any database password, JWT secret, SMTP password or API key that was ever inside an uploaded ZIP or committed file. In MongoDB Atlas: Database Access > Edit user > new password. JWT secret: generate a new 64-character value (Render does this for a new Blueprint). Update the values in Render; old sessions stop working, which is the point.

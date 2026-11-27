@@ -19,50 +19,50 @@ import api from "../../services/api";
 const contactInfo = [
   {
     icon: Mail,
-    title: "Email Support",
-    value: "Support details to be confirmed",
-    description: "For general enquiries and assistance",
+    title: "Project Enquiries",
+    value: "No customer support",
+    description: "Educational project enquiries only",
   },
   {
     icon: Phone,
-    title: "Phone Support",
-    value: "Contact details coming soon",
-    description: "For banking-related assistance",
+    title: "Phone Contact",
+    value: "Not provided",
+    description: "For project-related questions only",
   },
   {
     icon: MapPin,
-    title: "Our Location",
-    value: "India",
-    description: "Branch and office details to be confirmed",
+    title: "Project Location",
+    value: "Online portfolio project",
+    description: "No physical bank branches exist",
   },
   {
     icon: Clock,
-    title: "Working Hours",
-    value: "To be confirmed",
-    description: "Please contact the bank for availability",
+    title: "Service Hours",
+    value: "Not applicable",
+    description: "This is not a financial service",
   },
 ];
 
 const faqs = [
   {
-    question: "How can I access my bank account?",
+    question: "How can I access the demo dashboard?",
     answer:
-      "Existing customers can access their account through the customer login portal using their registered login credentials.",
+      "Demo users can explore the simulated customer dashboard with test credentials only.",
   },
   {
     question: "How can I get help with a transaction?",
     answer:
-      "Contact the bank through its verified support channel and provide the relevant transaction reference. Never share your password or OTP.",
+      "This project has no real banking support channel. Never share real credentials, OTPs, or financial details.",
   },
   {
-    question: "How can I open a bank account?",
+    question: "Can I open a real bank account?",
     answer:
-      "Please explore our Open an Account page to understand the account-opening process.",
+      "The application page demonstrates a simulated account-request workflow only.",
   },
   {
-    question: "How can I contact customer support?",
+    question: "Is customer support available?",
     answer:
-      "You can submit your enquiry using the contact form on this page.",
+      "You can submit a project-related demo enquiry using this form.",
   },
 ];
 
@@ -133,7 +133,7 @@ export default function Contact() {
 
         <div className="relative mx-auto max-w-7xl">
           <p className="mb-5 font-semibold uppercase tracking-[0.25em] text-amber-400">
-            Contact Paramount Bank
+            Project Enquiry
           </p>
 
           <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-6xl">
@@ -141,8 +141,8 @@ export default function Contact() {
           </h1>
 
           <p className="mt-7 max-w-2xl text-base leading-8 text-slate-300 md:text-lg">
-            Have a question or need assistance with banking services? Send
-            your enquiry and our team can review your message.
+            Have a question about this portfolio project? Send
+            a demo enquiry. This is not a bank support channel.
           </p>
 
           <div className="mt-9 flex flex-wrap gap-4">
@@ -150,7 +150,7 @@ export default function Contact() {
               href="#contact-information"
               className="inline-flex items-center gap-2 rounded-lg bg-amber-500 px-7 py-3.5 font-semibold text-white transition hover:bg-amber-600"
             >
-              Contact Information <ArrowRight size={18} />
+              Project Information <ArrowRight size={18} />
             </a>
 
             <Link
@@ -163,7 +163,7 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* Contact Information */}
+      {/* Project Information */}
       <section
         id="contact-information"
         className="scroll-mt-24 px-6 py-20 md:py-24"
@@ -175,11 +175,11 @@ export default function Contact() {
             </p>
 
             <h2 className="text-3xl font-bold text-[#071b33] md:text-4xl">
-              Contact Information
+              Project Information
             </h2>
 
             <p className="mt-4 leading-7 text-slate-600">
-              Find the relevant contact information for your enquiries.
+              This page is for questions about the software demonstration only.
             </p>
           </div>
 
@@ -226,12 +226,12 @@ export default function Contact() {
             </p>
 
             <h2 className="text-3xl font-bold leading-tight text-[#071b33] md:text-4xl">
-              How Can We Help You Today?
+              Questions About the Project?
             </h2>
 
             <p className="mt-5 leading-8 text-slate-600">
               Complete the form with your contact information and enquiry.
-              Your submission will be stored for review.
+              Your demo enquiry will be stored for project demonstration purposes. Do not include sensitive information.
             </p>
 
             <div className="mt-8 space-y-5">
@@ -245,7 +245,7 @@ export default function Contact() {
                     Banking Assistance
                   </h3>
                   <p className="mt-1 text-sm leading-6 text-slate-600">
-                    Submit your general banking questions through this form.
+                    Submit questions about this educational application only.
                   </p>
                 </div>
               </div>
@@ -260,7 +260,7 @@ export default function Contact() {
                     Account Support
                   </h3>
                   <p className="mt-1 text-sm leading-6 text-slate-600">
-                    Existing customers can also access their banking dashboard.
+                    Demo users can explore the simulated dashboard with test credentials.
                   </p>
                 </div>
               </div>
@@ -277,11 +277,11 @@ export default function Contact() {
           {/* Form */}
           <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-lg sm:p-9">
             <h3 className="text-2xl font-bold text-[#071b33]">
-              Send Us a Message
+              Send a Project Enquiry
             </h3>
 
             <p className="mt-2 text-sm text-slate-500">
-              All fields are required.
+              Use fictional test details only. Do not include passwords, OTPs, account numbers, or sensitive information.
             </p>
 
             {feedback.message && (
@@ -346,7 +346,7 @@ export default function Contact() {
                     maxLength={254}
                     autoComplete="email"
                     required
-                    placeholder="you@example.com"
+                    placeholder="demo@example.com"
                     className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-amber-600 focus:ring-2 focus:ring-amber-100"
                   />
                 </div>

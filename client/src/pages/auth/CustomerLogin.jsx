@@ -7,7 +7,7 @@ const CustomerLogin = () => {
       <LoginForm
         role="customer"
         title="Customer Login"
-        subtitle="Sign in to access your personal banking"
+        subtitle="Sign in to the simulated customer dashboard"
       />
     </div>
   );

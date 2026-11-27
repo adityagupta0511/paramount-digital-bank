@@ -27,14 +27,22 @@ const PublicLayout = () => {
 
   const navLinks = [
     { name: "Home", path: "/" },
-    { name: "About Us", path: "/about" },
-    { name: "Services", path: "/services" },
-    { name: "Loans", path: "/loans" },
+    { name: "Project", path: "/about" },
+    { name: "Demo Modules", path: "/services" },
+    { name: "Sample UI", path: "/loans" },
     { name: "Contact", path: "/contact" },
   ];
 
   return (
     <div className="min-h-screen bg-white">
+      <div
+        role="note"
+        aria-label="Educational demo notice"
+        className="bg-amber-100 px-4 py-3 text-center text-xs font-semibold leading-5 text-amber-950 sm:text-sm"
+      >
+        EDUCATIONAL PORTFOLIO DEMO — A FICTIONAL PROJECT, NOT A REAL BANK OR FINANCIAL INSTITUTION.
+        Not affiliated with any real bank. All accounts and transactions are simulated. Use test data only.
+      </div>
       {/* Header */}
       <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 shadow-sm backdrop-blur-lg">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
@@ -97,7 +105,7 @@ const PublicLayout = () => {
                     onClick={closeMenus}
                     className="block px-5 py-3 text-sm font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-700"
                   >
-                    Customer Login
+                    Customer Demo
                   </Link>
 
                   <Link
@@ -105,7 +113,7 @@ const PublicLayout = () => {
                     onClick={closeMenus}
                     className="block px-5 py-3 text-sm font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-700"
                   >
-                    Employee Login
+                    Employee Demo
                   </Link>
 
                   <Link
@@ -113,7 +121,7 @@ const PublicLayout = () => {
                     onClick={closeMenus}
                     className="block px-5 py-3 text-sm font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-700"
                   >
-                    Admin Login
+                    Admin Demo
                   </Link>
                 </div>
               )}
@@ -124,7 +132,7 @@ const PublicLayout = () => {
               to="/open-account"
               className="inline-flex items-center gap-2 rounded-xl bg-amber-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-amber-600/20 transition hover:bg-amber-700"
             >
-              Open an Account
+              Demo Application
               <ArrowRight size={16} />
             </Link>
           </div>
@@ -179,7 +187,7 @@ const PublicLayout = () => {
                 onClick={closeMenus}
                 className="rounded-lg bg-amber-600 px-4 py-3 text-center text-sm font-bold text-white"
               >
-                Open an Account
+                Demo Application
               </Link>
             </div>
 
@@ -195,7 +203,7 @@ const PublicLayout = () => {
                   onClick={closeMenus}
                   className="hover:text-amber-700"
                 >
-                  Customer Login
+                  Customer Demo
                 </Link>
 
                 <Link
@@ -203,7 +211,7 @@ const PublicLayout = () => {
                   onClick={closeMenus}
                   className="hover:text-amber-700"
                 >
-                  Employee Login
+                  Employee Demo
                 </Link>
 
                 <Link
@@ -211,7 +219,7 @@ const PublicLayout = () => {
                   onClick={closeMenus}
                   className="hover:text-amber-700"
                 >
-                  Admin Login
+                  Admin Demo
                 </Link>
               </div>
             </div>
@@ -238,9 +246,8 @@ const PublicLayout = () => {
             </Link>
 
             <p className="mt-6 text-sm leading-7 text-slate-400">
-              Experience convenient digital banking with Paramount Digital Bank.
-              Manage your banking activities through a simple and secure
-              digital experience.
+              An educational banking-workflow simulation built as a software
+              engineering portfolio project. No real banking services are offered.
             </p>
 
             <div className="mt-6 flex gap-3">
@@ -296,22 +303,22 @@ const PublicLayout = () => {
 
               <li>
                 <Link className="hover:text-amber-400" to="/open-account">
-                  Open an Account
+                  Demo Application
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Banking Services */}
+          {/* Demo Modules */}
           <div>
             <h3 className="text-lg font-bold">
-              Banking Services
+              Demo Modules
             </h3>
 
             <ul className="mt-6 space-y-4 text-sm text-slate-400">
               <li>
                 <Link className="hover:text-amber-400" to="/services">
-                  Savings Accounts
+                  Sample Accounts
                 </Link>
               </li>
 
@@ -329,13 +336,13 @@ const PublicLayout = () => {
 
               <li>
                 <Link className="hover:text-amber-400" to="/loans">
-                  Loan Services
+                  Sample Loan UI
                 </Link>
               </li>
 
               <li>
                 <Link className="hover:text-amber-400" to="/login/customer">
-                  Customer Portal
+                  Demo Portal
                 </Link>
               </li>
             </ul>
@@ -350,7 +357,7 @@ const PublicLayout = () => {
             <div className="mt-6 space-y-5 text-sm text-slate-400">
               <div className="flex items-start gap-3">
                 <Mail size={19} className="mt-1 shrink-0 text-amber-400" />
-                <span>support@paramountbank.example</span>
+                <span>No customer support — educational project</span>
               </div>
 
               <div className="flex items-start gap-3">
@@ -370,7 +377,7 @@ const PublicLayout = () => {
         <div className="border-t border-white/10">
           <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-6 text-center text-xs text-slate-500 sm:flex-row sm:text-left">
             <p>
-              © {new Date().getFullYear()} Paramount Digital Bank. All rights reserved.
+              © {new Date().getFullYear()} Paramount Digital Bank — Educational Portfolio Demo. Not a real financial institution.
             </p>
 
             <div className="flex gap-6">

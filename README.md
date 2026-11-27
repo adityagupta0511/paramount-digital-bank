@@ -1,5 +1,7 @@
 # Paramount Bank – Net Banking
 
+> **Educational portfolio project only.** Paramount Digital Bank is a fictional banking-workflow simulation, not a real bank, lender, payment provider, or licensed financial institution. It is not affiliated with any real financial institution. All users, accounts, balances, deposits, withdrawals, transfers, statements, and transactions are demo data. Never enter real credentials, OTPs, PINs, card details, identity documents, or personal/financial information. Do not use this project for real financial activity.
+
 Node.js + Express + MongoDB (Mongoose) API in `server/`, and a React + Vite + Tailwind web app in `client/` (public website, and separate admin, employee and customer portals). One continuous project: every phase is built on top of the last.
 
 | Phase | What is inside |

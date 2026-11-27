@@ -5,16 +5,16 @@ import {
 } from "lucide-react";
 
 const highlights = [
-  { icon: ShieldCheck, title: "Bank-Level Security", description: "Your financial information deserves the highest level of protection." },
-  { icon: Zap, title: "Fast & Convenient", description: "Manage everyday banking activities with a seamless digital experience." },
-  { icon: Headphones, title: "Customer Support", description: "Get assistance whenever you need help with your banking." },
+  { icon: ShieldCheck, title: "Security Engineering Demo", description: "Explore example security controls in a simulated banking application." },
+  { icon: Zap, title: "Workflow Demonstration", description: "Explore simulated account and transaction workflows in a portfolio application." },
+  { icon: Headphones, title: "Demo Enquiries", description: "Explore the enquiry workflow included in this portfolio project." },
 ];
 
 const features = [
-  { icon: Wallet, title: "Smart Savings", description: "Manage your savings and keep track of your account balance." },
-  { icon: CreditCard, title: "Easy Payments", description: "Make convenient digital payments and fund transfers." },
-  { icon: Smartphone, title: "Digital Banking", description: "Access your banking services from your preferred device." },
-  { icon: TrendingUp, title: "Financial Planning", description: "Explore banking solutions designed around your financial goals." },
+  { icon: Wallet, title: "Sample Accounts", description: "View sample account records and simulated balances." },
+  { icon: CreditCard, title: "Simulated Transfers", description: "Explore a demonstration transfer workflow using test data only." },
+  { icon: Smartphone, title: "Digital Banking Simulation", description: "Explore the responsive interface of this educational project." },
+  { icon: TrendingUp, title: "Dashboard Analytics", description: "Review sample transaction and account information in the demo dashboard." },
 ];
 
 const Home = () => {
@@ -40,22 +40,22 @@ const Home = () => {
               Paramount <span className="text-[#ffbd35]">Digital Bank</span>
             </h1>
             <p className="mt-5 text-lg text-amber-100 sm:text-2xl">
-              Secure. Convenient. Always with you.
+              An educational project demonstrating digital banking workflows.
             </p>
             <p className="mt-5 max-w-xl leading-7 text-amber-100/80">
-              Bank smarter with secure digital banking, convenient services
-              and easy access to your everyday banking needs.
+              Explore a simulated digital banking application built for learning and portfolio demonstration
+              with role-based dashboards and sample financial data. This is not a real bank.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link to="/open-account" className="inline-flex items-center gap-2 rounded-xl bg-[#f5b52e] px-7 py-4 font-bold text-[#071d42] shadow-lg transition hover:bg-[#ffd15b]">
-                Open an Account <ArrowRight size={19} />
+                Explore Demo <ArrowRight size={19} />
               </Link>
               <Link to="/services" className="inline-flex items-center gap-2 rounded-xl border border-white/50 px-7 py-4 font-semibold text-white transition hover:bg-white/10">
                 Explore Services
               </Link>
             </div>
             <div className="mt-8 flex flex-wrap gap-6 text-sm text-amber-100">
-              <span className="flex items-center gap-2"><CheckCircle2 size={18} className="text-[#ffbd35]" /> Secure Banking</span>
+              <span className="flex items-center gap-2"><CheckCircle2 size={18} className="text-[#ffbd35]" /> Demo Environment</span>
               <span className="flex items-center gap-2"><CheckCircle2 size={18} className="text-[#ffbd35]" /> Convenient Access</span>
             </div>
           </div>
@@ -89,9 +89,9 @@ const Home = () => {
       <section className="bg-slate-50 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-2xl text-center">
-            <span className="text-sm font-bold uppercase tracking-widest text-[#a66c00]">Banking Solutions</span>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Everything You Need for Smarter Banking</h2>
-            <p className="mt-5 leading-7 text-slate-500">Discover convenient banking services that help you manage your everyday financial activities.</p>
+            <span className="text-sm font-bold uppercase tracking-widest text-[#a66c00]">EDUCATIONAL PORTFOLIO PROJECT</span>
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Explore Simulated Banking Workflows</h2>
+            <p className="mt-5 leading-7 text-slate-500">Explore sample account management, transaction, approval, and reporting workflows.</p>
           </div>
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {features.map(({ icon: Icon, title, description }) => (
@@ -109,10 +109,10 @@ const Home = () => {
       <section className="bg-white px-6 py-20">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 rounded-3xl bg-[#082b63] px-8 py-12 text-center text-white sm:px-14 lg:flex-row lg:text-left">
           <div>
-            <h2 className="text-3xl font-extrabold">Ready to Experience Better Banking?</h2>
-            <p className="mt-3 max-w-xl leading-7 text-amber-100">Explore Paramount Digital Bank's digital banking experience and discover the services available to you.</p>
+            <h2 className="text-3xl font-extrabold">Explore the Banking Demo</h2>
+            <p className="mt-3 max-w-xl leading-7 text-amber-100">See how a full-stack banking workflow application works. All accounts and transactions are simulated.</p>
           </div>
-          <Link to="/open-account" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#f5b52e] px-7 py-4 font-bold text-[#071d42] transition hover:bg-[#ffd15b]">Get Started <ArrowRight size={18} /></Link>
+          <Link to="/open-account" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#f5b52e] px-7 py-4 font-bold text-[#071d42] transition hover:bg-[#ffd15b]">Explore Demo <ArrowRight size={18} /></Link>
         </div>
       </section>
     </div>
