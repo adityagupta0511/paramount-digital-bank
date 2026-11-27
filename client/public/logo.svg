@@ -1,0 +1,20 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 260">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd45b"/>
+      <stop offset="1" stop-color="#e99b00"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(10 8)">
+    <path d="M30 20 H155 C225 20 265 65 265 125 C265 180 220 220 155 220 H30 V180 H145 C190 180 220 155 220 120 C220 75 190 55 145 55 H30 Z" fill="#082b63"/>
+    <path d="M25 112 L105 70 L190 112 Z" fill="#082b63"/>
+    <path d="M45 119 H177 V130 H45 Z" fill="#082b63"/>
+    <path d="M55 133 H75 V195 H55 Z M100 133 H120 V195 H100 Z M145 133 H165 V195 H145 Z" fill="#082b63"/>
+    <path d="M38 198 H185 V210 H38 Z" fill="#082b63"/>
+    <path d="M8 205 C100 200 222 143 245 78 C260 115 220 172 155 210 C92 246 30 245 8 226 Z" fill="url(#gold)"/>
+  </g>
+  <path d="M300 30 V225" stroke="#082b63" stroke-width="3"/>
+  <text x="335" y="115" font-family="Georgia,serif" font-size="94" font-weight="bold" fill="#082b63">Paramount</text>
+  <text x="335" y="205" font-family="Georgia,serif" font-size="91" font-weight="bold" fill="#e9a000">Digital Bank</text>
+  <text x="350" y="248" font-family="Arial,sans-serif" font-size="20" letter-spacing="8" fill="#082b63">BANK SMARTER. LIVE BETTER.</text>
+</svg>

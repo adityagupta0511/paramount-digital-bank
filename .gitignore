@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+# the only committed .env.* file: contains no secrets (just VITE_API_URL=/api)
+!client/.env.production
+
+# Build output
+client/dist/
+server/coverage/
+coverage/
+
+# Runtime uploads and logs
+server/uploads/**
+!server/uploads/.gitkeep
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Browser test output
+e2e/__pycache__/
+e2e/shots/
+e2e/results-*.json

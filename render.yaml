@@ -1,0 +1,46 @@
+services:
+  - type: web
+    name: paramount-bank-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false
+      # The browser talks to Vercel only (/api is forwarded to this service by client/vercel.json),
+      # so cookies are first-party and SameSite=lax works in every browser.
+      - key: COOKIE_SAMESITE
+        value: lax
+      - key: TRUST_PROXY_HOPS
+        value: "2"
+      # Uploaded documents must not live on Render's disk (it is wiped on every deploy).
+      - key: STORAGE_DRIVER
+        value: cloudinary
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+    
+      # Password-reset emails are sent through SMTP.
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT 
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: BCRYPT_ROUNDS
+        value: "12"
