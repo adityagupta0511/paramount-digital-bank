@@ -31,17 +31,3 @@ services:
         sync: false
       - key: CLOUDINARY_API_SECRET
         sync: false
-    
-      # Password-reset emails are sent through SMTP.
-      - key: SMTP_HOST
-        sync: false
-      - key: SMTP_PORT 
-        value: "587"
-      - key: SMTP_USER
-        sync: false
-      - key: SMTP_PASS
-        sync: false
-      - key: MAIL_FROM
-        sync: false
-      - key: BCRYPT_ROUNDS
-        value: "12"
