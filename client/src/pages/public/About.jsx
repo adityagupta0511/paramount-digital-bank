@@ -209,7 +209,7 @@ export default function About() {
             </h2>
 
             <p className="mt-4 leading-7 text-slate-600">
-              The principles that guide our approach to banking and customer
+              The engineering principles behind this educational software project
               relationships.
             </p>
           </div>

@@ -37,26 +37,27 @@ const Home = () => {
           <div className="relative z-10 max-w-2xl">
             <p className="text-2xl font-medium text-white sm:text-3xl">Welcome to</p>
             <h1 className="mt-1 text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
-              Paramount <span className="text-[#ffbd35]">Digital Bank</span>
+              Paramount <span className="text-[#ffbd35]">Digital Banking Demo</span>
             </h1>
             <p className="mt-5 text-lg text-amber-100 sm:text-2xl">
               An educational project demonstrating digital banking workflows.
             </p>
             <p className="mt-5 max-w-xl leading-7 text-amber-100/80">
-              Explore a simulated digital banking application built for learning and portfolio demonstration
-              with role-based dashboards and sample financial data. This is not a real bank.
+              Explore a fictional software project built to demonstrate full-stack engineering,
+              role-based application architecture, and simulated financial workflows.
+              This is not a real bank or financial service.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link to="/open-account" className="inline-flex items-center gap-2 rounded-xl bg-[#f5b52e] px-7 py-4 font-bold text-[#071d42] shadow-lg transition hover:bg-[#ffd15b]">
                 Explore Demo <ArrowRight size={19} />
               </Link>
               <Link to="/services" className="inline-flex items-center gap-2 rounded-xl border border-white/50 px-7 py-4 font-semibold text-white transition hover:bg-white/10">
-                Explore Services
+                Explore Project Modules
               </Link>
             </div>
             <div className="mt-8 flex flex-wrap gap-6 text-sm text-amber-100">
               <span className="flex items-center gap-2"><CheckCircle2 size={18} className="text-[#ffbd35]" /> Demo Environment</span>
-              <span className="flex items-center gap-2"><CheckCircle2 size={18} className="text-[#ffbd35]" /> Convenient Access</span>
+              <span className="flex items-center gap-2"><CheckCircle2 size={18} className="text-[#ffbd35]" /> Portfolio Preview</span>
             </div>
           </div>
 
@@ -69,7 +70,7 @@ const Home = () => {
               </div>
             </div>
             <div className="relative mb-16 mr-8 rounded-xl border border-white/20 bg-[#061e46]/80 p-5 shadow-xl backdrop-blur">
-              <img src="/logo.svg" alt="Paramount Digital Bank" className="w-72" />
+              <img src="/logo.svg" alt="Paramount Digital Banking Demo — Educational Portfolio Project" className="w-72" />
             </div>
           </div>
         </div>
@@ -109,7 +110,7 @@ const Home = () => {
       <section className="bg-white px-6 py-20">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 rounded-3xl bg-[#082b63] px-8 py-12 text-center text-white sm:px-14 lg:flex-row lg:text-left">
           <div>
-            <h2 className="text-3xl font-extrabold">Explore the Banking Demo</h2>
+            <h2 className="text-3xl font-extrabold">Explore the Software Demo</h2>
             <p className="mt-3 max-w-xl leading-7 text-amber-100">See how a full-stack banking workflow application works. All accounts and transactions are simulated.</p>
           </div>
           <Link to="/open-account" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#f5b52e] px-7 py-4 font-bold text-[#071d42] transition hover:bg-[#ffd15b]">Explore Demo <ArrowRight size={18} /></Link>

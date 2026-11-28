@@ -486,10 +486,10 @@ export default function OpenAccount() {
             </Link>
 
             <Link
-              to="/login/customer"
+              to="/services"
               className="rounded-lg border border-white/30 px-7 py-3.5 font-semibold text-white transition hover:bg-white/10"
             >
-              Customer Demo
+              Explore Project Modules
             </Link>
           </div>
         </div>

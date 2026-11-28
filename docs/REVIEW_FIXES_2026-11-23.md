@@ -26,7 +26,7 @@
 
 ## Security/dependency blocker found
 
-The current server lockfile resolves `multer` to `1.4.5-lts.2`. This is an old vulnerable release. Current Multer advisories include denial-of-service issues affecting old 1.x versions; the current upstream release shown on 23 November 2026 is 2.5.0. Upgrade Multer and regenerate `server/package-lock.json` using `npm install multer@^2.5.0 --save`, then rerun upload/storage tests and `npm audit`. Do not deploy the current lockfile as a final security-approved production build.
+Historical note: this review originally found Multer 1.4.5-lts.2. The subsequently supplied project ZIP now declares Multer 2.5.0 in both `server/package.json` and `server/package-lock.json`. Re-run upload/storage tests and `npm audit` in the target environment; do not treat the dependency set as security-cleared until that fresh audit passes.
 
 ## Deployment status
 

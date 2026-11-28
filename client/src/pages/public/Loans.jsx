@@ -16,46 +16,46 @@ import { Link } from "react-router-dom";
 const loanTypes = [
   {
     icon: UserRound,
-    title: "Personal Loan",
+    title: "Sample Personal Loan UI",
     description:
       "Illustrative content only. No loan products or offers are available.",
     features: [
-      "Flexible usage",
-      "Simple enquiry process",
-      "Customer-focused assistance",
+      "Sample summary card",
+      "Illustrative detail section",
+      "Non-functional interface example",
     ],
   },
   {
     icon: Home,
-    title: "Home Loan",
+    title: "Sample Home Loan UI",
     description:
       "Illustrative content only. No loan products or offers are available.",
     features: [
-      "Home purchase financing",
-      "Property-related guidance",
-      "Loan information and assistance",
+      "Sample information layout",
+      "Illustrative content block",
+      "Non-functional interface example",
     ],
   },
   {
     icon: GraduationCap,
-    title: "Education Loan",
+    title: "Sample Education Loan UI",
     description:
       "Illustrative content only. No loan products or offers are available.",
     features: [
-      "Higher education financing",
-      "Course-related expenses",
-      "Education funding guidance",
+      "Sample information layout",
+      "Illustrative content block",
+      "Non-functional interface example",
     ],
   },
   {
     icon: BriefcaseBusiness,
-    title: "Business Loan",
+    title: "Sample Business Loan UI",
     description:
       "Illustrative content only. No loan products or offers are available.",
     features: [
-      "Business funding information",
-      "Growth-related financing",
-      "Business enquiry assistance",
+      "Sample information layout",
+      "Illustrative content block",
+      "Non-functional interface example",
     ],
   },
 ];
@@ -63,19 +63,19 @@ const loanTypes = [
 const benefits = [
   {
     icon: BadgeIndianRupee,
-    title: "Financing Options",
+    title: "Sample Category Cards",
     description:
-      "Review illustrative loan-category cards in a sample user interface.",
+      "Review sample cards and content layout in a fictional interface.",
   },
   {
     icon: ShieldCheck,
-    title: "Guidance & Support",
+    title: "No Financial Guidance",
     description:
       "This project does not provide financial guidance or loan services.",
   },
   {
     icon: Clock,
-    title: "Convenient Enquiry",
+    title: "Frontend-only Example",
     description:
       "No bank or financing provider is connected to this demonstration.",
   },
@@ -83,24 +83,24 @@ const benefits = [
 
 const faqs = [
   {
-    question: "What types of loans are available?",
+    question: "What does this sample interface demonstrate?",
     answer:
       "The cards are illustrative UI content only. No loans, credit, or financing are offered.",
   },
   {
-    question: "What documents are generally required for a loan?",
+    question: "Does this page collect documents?",
     answer:
       "No documents are collected for a loan. This page is only a front-end demonstration.",
   },
   {
-    question: "How is loan eligibility determined?",
+    question: "Does this page assess eligibility?",
     answer:
       "No eligibility assessment or credit check is performed by this application.",
   },
   {
-    question: "Can I apply for a loan online?",
+    question: "Can I apply for a loan here?",
     answer:
-      "This page currently provides loan information only. Online loan application functionality is not available unless supported by a dedicated application process.",
+      "No loan application, eligibility assessment, or financing service is available. This page contains sample interface content only.",
   },
 ];
 
@@ -154,12 +154,11 @@ export default function Loans() {
             </p>
 
             <h2 className="text-3xl font-bold text-[#071b33] md:text-4xl">
-              Find a Loan That Fits Your Needs
+              Illustrative Loan UI Categories
             </h2>
 
             <p className="mt-4 leading-7 text-slate-600">
-              Learn about different financing categories and find the
-              information relevant to your financial goals.
+              Review sample card layouts used to demonstrate how a financial-category interface can be presented. No products, offers, eligibility checks, or applications are available.
             </p>
           </div>
 

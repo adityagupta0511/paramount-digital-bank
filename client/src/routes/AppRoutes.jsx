@@ -1,4 +1,4 @@
-﻿
+
 import {
   BrowserRouter,
   Routes,
@@ -21,11 +21,6 @@ import Privacy from "../pages/public/Privacy";
 import Terms from "../pages/public/Terms";
 
 // Authentication Pages
-import AdminLogin from "../pages/auth/AdminLogin";
-import EmployeeLogin from "../pages/auth/EmployeeLogin";
-import CustomerLogin from "../pages/auth/CustomerLogin";
-import ForgotPassword from "../pages/auth/ForgotPassword";
-import ResetPassword from "../pages/auth/ResetPassword";
 
 // Shared pages (admin / employee / customer)
 import Security from "../pages/shared/Security";
@@ -87,39 +82,11 @@ const AppRoutes = () => {
           <Route path="/terms" element={<Terms />} />
         </Route>
 
-        {/* =========================================
-            AUTHENTICATION ROUTES
-        ========================================= */}
-
-        <Route
-          path="/login"
-          element={<Navigate to="/" replace />}
-        />
-
-        <Route
-          path="/login/admin"
-          element={<AdminLogin />}
-        />
-
-        <Route
-          path="/login/employee"
-          element={<EmployeeLogin />}
-        />
-
-        <Route
-          path="/login/customer"
-          element={<CustomerLogin />}
-        />
-
-        <Route
-          path="/forgot-password"
-          element={<ForgotPassword />}
-        />
-
-        <Route
-          path="/reset-password"
-          element={<ResetPassword />}
-        />
+        {/* Public portfolio deployments never expose credential-entry pages. */}
+        <Route path="/login" element={<Navigate to="/about" replace />} />
+        <Route path="/login/*" element={<Navigate to="/about" replace />} />
+        <Route path="/forgot-password" element={<Navigate to="/about" replace />} />
+        <Route path="/reset-password" element={<Navigate to="/about" replace />} />
 
         {/* =========================================
             PROTECTED ADMIN ROUTES

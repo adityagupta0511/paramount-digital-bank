@@ -19,7 +19,7 @@ const services = [
     icon: Wallet,
     title: "Sample Account Management",
     description:
-      "View fictional account records and simulated balances in the customer dashboard.",
+      "The source project includes fictional account records and simulated balances for local testing.",
     features: ["Account balance overview", "Transaction tracking", "Easy account access"],
   },
   {
@@ -27,13 +27,13 @@ const services = [
     title: "Sample Account Records",
     description:
       "Explore account categories and sample account-management workflows.",
-    features: ["Account management", "Transaction records", "Convenient banking"],
+    features: ["Account management", "Transaction records", "Illustrative interface"],
   },
   {
     icon: ArrowLeftRight,
     title: "Simulated Transfers",
     description:
-      "Explore a simulated transfer flow using fictional accounts and sample balances.",
+      "The source project demonstrates transfer logic using fictional accounts and sample balances.",
     features: ["Account-to-account transfers", "Beneficiary management", "Transfer history"],
   },
   {
@@ -41,14 +41,14 @@ const services = [
     title: "Illustrative Card UI",
     description:
       "View a sample card-related interface. No real cards or payment services are provided.",
-    features: ["Card service information", "Convenient payments", "Card assistance"],
+    features: ["Card service information", "Sample payment UI", "Card assistance"],
   },
   {
     icon: Smartphone,
     title: "Role-Based Dashboards",
     description:
-      "Explore separate simulated dashboards for administrator, employee, and customer roles.",
-    features: ["Online account access", "Digital transactions", "Customer dashboard"],
+      "The source code contains separate administrator, employee, and customer dashboards. Public sign-in is disabled.",
+    features: ["Role-based route design", "Simulated transaction logic", "Customer portal source"],
   },
   {
     icon: History,
@@ -61,8 +61,8 @@ const services = [
     icon: ShieldCheck,
     title: "Authentication & Access Control",
     description:
-      "Demonstrate login, role-based authorization, CSRF protection, and protected application routes.",
-    features: ["Protected account access", "Role-based access", "Secure authentication"],
+      "The private/local application source demonstrates authentication, role-based authorization, CSRF protection, and protected routes.",
+    features: ["Protected application routes", "Role-based access", "Authentication controls in source"],
   },
   {
     icon: Users,
@@ -87,7 +87,7 @@ export default function Services() {
           </p>
 
           <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-6xl">
-            Banking Workflows for{" "}
+            Software Modules for{" "}
             <span className="text-amber-400">Portfolio Demonstration.</span>
           </h1>
 
@@ -97,10 +97,10 @@ export default function Services() {
 
           <div className="mt-9 flex flex-wrap gap-4">
             <Link
-              to="/login/customer"
+              to="/about"
               className="inline-flex items-center gap-2 rounded-lg bg-amber-500 px-7 py-3.5 font-semibold text-white transition hover:bg-amber-600"
             >
-              Demo Customer Login <ArrowRight size={18} />
+              View Project Overview <ArrowRight size={18} />
             </Link>
 
             <Link
@@ -118,7 +118,7 @@ export default function Services() {
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-14 max-w-2xl text-center">
             <p className="mb-4 font-semibold uppercase tracking-widest text-amber-600">
-              What We Offer
+              Project Modules
             </p>
 
             <h2 className="text-3xl font-bold text-[#071b33] md:text-4xl">
@@ -181,24 +181,24 @@ export default function Services() {
         <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2">
           <div>
             <p className="mb-4 font-semibold uppercase tracking-widest text-amber-600">
-              Why Paramount Bank
+              Why This Project
             </p>
 
             <h2 className="text-3xl font-bold leading-tight text-[#071b33] md:text-4xl">
-              A Convenient Way to Manage Your Banking
+              Explore the Application Architecture
             </h2>
 
             <p className="mt-5 leading-8 text-slate-600">
-              Our digital banking platform brings essential account
-              management and transaction features together in one place.
+              This portfolio project demonstrates how account-management
+              and transaction workflows can be implemented in a full-stack application.
             </p>
 
             <div className="mt-8 space-y-5">
               {[
-                ["Convenience", "Access supported banking features online."],
-                ["Transparency", "Review account activity and transaction records."],
-                ["Account Control", "Manage your profile and eligible banking activities."],
-                ["Customer Focus", "A banking experience designed around customer needs."],
+                ["Convenience", "Review the public project overview and module descriptions."],
+                ["Transparency", "Understand how sample records and transaction views are structured."],
+                ["Account Control", "Explore the role-based profile and account-management code."],
+                ["Customer Focus", "A software interface designed to demonstrate common application patterns."],
               ].map(([title, description]) => (
                 <div key={title} className="flex gap-4">
                   <div className="mt-1 rounded-full bg-amber-100 p-2">
@@ -222,20 +222,21 @@ export default function Services() {
             </div>
 
             <h3 className="mt-8 text-3xl font-bold">
-              Your Banking, Your Way
+              Role-Based Application Modules
             </h3>
 
             <p className="mt-5 leading-8 text-slate-300">
-              Sign in to your customer portal to explore available account
-              features, check transactions, manage beneficiaries, and access
-              supported banking services.
+              The source code includes separate administrator, employee, and
+              customer portals. Sign-in is intentionally disabled on this public
+              portfolio deployment; use the project documentation to run the
+              complete application locally with synthetic data.
             </p>
 
             <Link
-              to="/login/customer"
+              to="/about"
               className="mt-8 inline-flex items-center gap-2 rounded-lg bg-amber-500 px-7 py-3.5 font-semibold text-white transition hover:bg-amber-600"
             >
-              Access Customer Portal <ArrowRight size={18} />
+              View Project Overview <ArrowRight size={18} />
             </Link>
           </div>
         </div>
@@ -249,12 +250,12 @@ export default function Services() {
           </div>
 
           <h2 className="text-3xl font-bold text-[#071b33] md:text-4xl">
-            Need Help Choosing a Service?
+            Want to Explore the Project?
           </h2>
 
           <p className="mt-5 leading-7 text-slate-600">
-            Get in touch with Paramount Bank to learn more about the banking
-            services available to you.
+            Review the architecture, technology stack, and simulated modules
+            included in this educational software project.
           </p>
 
           <Link

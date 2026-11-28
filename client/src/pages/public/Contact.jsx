@@ -10,7 +10,6 @@ import {
   ArrowRight,
   CheckCircle2,
 } from "lucide-react";
-import { Link } from "react-router-dom";
 
 const contactInfo = [
   {
@@ -119,12 +118,6 @@ export default function Contact() {
               Project Information <ArrowRight size={18} />
             </a>
 
-            <Link
-              to="/login/customer"
-              className="rounded-lg border border-white/30 px-7 py-3.5 font-semibold text-white transition hover:bg-white/10"
-            >
-              Demo Login
-            </Link>
           </div>
         </div>
       </section>
@@ -230,12 +223,6 @@ export default function Contact() {
               </div>
             </div>
 
-            <Link
-              to="/login/customer"
-              className="mt-9 inline-flex items-center gap-2 rounded-lg bg-amber-600 px-7 py-3.5 font-semibold text-white transition hover:bg-amber-700"
-            >
-              Explore Demo Login <ArrowRight size={18} />
-            </Link>
           </div>
 
           <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-lg sm:p-9">

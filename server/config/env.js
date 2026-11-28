@@ -4,6 +4,7 @@ require("dotenv").config();
 const env = {
   nodeEnv: process.env.NODE_ENV || "development",
   isProd: process.env.NODE_ENV === "production",
+  publicPortfolioMode: process.env.PUBLIC_PORTFOLIO_MODE === "true",
   port: Number(process.env.PORT) || 8080,
   dbUrl: process.env.DB_URL,
   jwtSecret: process.env.JWT_SECRET,

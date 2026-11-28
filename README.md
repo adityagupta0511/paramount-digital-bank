@@ -1,4 +1,10 @@
 # Paramount Bank – Net Banking
+## Public portfolio deployment safety
+
+The hosted Vercel/Render deployment is configured as a **public portfolio showcase**, not an online banking service. `VITE_PUBLIC_PORTFOLIO_MODE=true` removes public sign-in and password-recovery routes from the frontend. `PUBLIC_PORTFOLIO_MODE=true` on Render exposes only `/api/health`; all other API routes return `503`. Sample Contact and Account pages run locally in the browser and do not send form data.
+
+The complete admin, employee, customer, authentication, and banking modules remain in this repository for local development and private staging. To run the full application locally, set `VITE_PUBLIC_PORTFOLIO_MODE=false` in the client environment and `PUBLIC_PORTFOLIO_MODE=false` in the server environment, use a disposable MongoDB database, and use fictional test data only. Never use real customer or financial data.
+
 
 > **Educational portfolio project only.** Paramount Digital Bank is a fictional banking-workflow simulation, not a real bank, lender, payment provider, or licensed financial institution. It is not affiliated with any real financial institution. All users, accounts, balances, deposits, withdrawals, transfers, statements, and transactions are demo data. Never enter real credentials, OTPs, PINs, card details, identity documents, or personal/financial information. Do not use this project for real financial activity.
 
@@ -40,7 +46,7 @@ Node.js 20 or newer (tested on 22), npm, and MongoDB 6 or newer **running as a r
     cp .env.example .env      # VITE_API_URL=http://localhost:8080/api
     npm run dev               # http://localhost:5173  (start the API first)
 
-Logins: http://localhost:5173/login/admin, `/login/employee`, `/login/customer`.
+For local full-app development only (with `VITE_PUBLIC_PORTFOLIO_MODE=false`): http://localhost:5173/login/admin, `/login/employee`, `/login/customer`. The public hosted build intentionally redirects these paths to the project overview.
 Customers and employees created by an admin get a temporary password and are made to choose their own at first login.
 
 ## Document storage (customer documents, profile images, bank logo)

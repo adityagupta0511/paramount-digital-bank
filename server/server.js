@@ -46,8 +46,12 @@ process.on("SIGINT", () => shutdown("SIGINT"));
 
 (async () => {
   try {
-    validateEnv();
-    await connectDB();
+    if (env.publicPortfolioMode) {
+      console.log("Public portfolio mode enabled. MongoDB and interactive API routes are disabled.");
+    } else {
+      validateEnv();
+      await connectDB();
+    }
 
     server = app.listen(env.port, () => {
       console.log(

@@ -14,42 +14,42 @@
 | Render | runs the API (`render.yaml`) | GitHub access |
 | Vercel | serves the web app | GitHub access |
 | Cloudinary | keeps uploaded documents (Render's disk is wiped on deploy) | cloud name, API key, API secret |
-| An SMTP mail service | password-reset emails | host, user, password, from-address |
+| An SMTP mail service | password-reset emails in private staging only | host, user, password, from-address |
 
 ## Backend: Render
 Create a **Blueprint** from the GitHub repo (uses `render.yaml`). Fill in the values marked "sync: false":
 
 | Variable | Value |
 |---|---|
-| `DB_URL` | Atlas connection string for the production database |
-| `CLIENT_URL` | your Vercel address, e.g. `https://my-bank.vercel.app` (no trailing slash) |
-| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | from the Cloudinary dashboard |
-| `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | from your mail provider (`SMTP_PORT` defaults to 587) |
+| `DB_URL` | Atlas connection string for a private staging database (not used while public portfolio mode is enabled) |
+| `CLIENT_URL` | your Vercel origin, e.g. `https://my-bank.vercel.app` (no trailing slash; used in private interactive staging) |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | from the Cloudinary dashboard (only needed for private staging with uploads enabled) |
+| `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | add manually only if you later enable private interactive staging (`PUBLIC_PORTFOLIO_MODE=false`) |
 
-Already set by `render.yaml`: `NODE_ENV=production`, `JWT_SECRET` (generated), `BCRYPT_ROUNDS=12`, `COOKIE_SAMESITE=lax`, `TRUST_PROXY_HOPS=2`, `STORAGE_DRIVER=cloudinary`.
+Already set by `render.yaml`: `NODE_ENV=production` and `PUBLIC_PORTFOLIO_MODE=true`. The JWT, database, proxy, storage, and mail settings are only used if you deliberately create a private interactive staging deployment.
+
+**Public safety mode:** the hosted portfolio deployment serves `/api/health` only; all other API endpoints return `503`. Public sign-in, password reset, account application, contact submission, and banking operations are disabled. The complete backend remains in the repository and can be run locally with `PUBLIC_PORTFOLIO_MODE=false` and synthetic test data.
 Health check: `/api/health`.
-Create the first two admins once from the Render shell: `ADMIN_EMAIL=... ADMIN_PASSWORD=... ADMIN_NAME=... npm run seed:admin` (run twice with different emails; reversals, adjustments and approvals need a second admin).
+Only for a **private interactive staging** deployment after setting `PUBLIC_PORTFOLIO_MODE=false`: create the first two admins from the Render shell using `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `ADMIN_NAME` (run twice with different emails; reversals, adjustments and approvals need a second admin). Do not seed real customer data into the public portfolio deployment.
 
 ## Frontend: Vercel
 Import the repo, **Root Directory `client`**, framework Vite (build `npm run build`, output `dist`).
 - `client/.env.production` sets `VITE_API_URL=/api`. Nothing to configure in Vercel.
 - `client/vercel.json` forwards `/api/*` to `https://paramount-bank-api.onrender.com/api/*`. **If Render shows a different service URL, edit that one `destination` line and redeploy.**
-- Why: the browser then talks only to the Vercel domain, so the login and CSRF cookies are first-party and work in Safari and strict Chrome settings. (Cookies between two different sites are blocked there.)
+- Why: the Vercel proxy keeps API paths same-origin. This is retained for private staging; the public portfolio build makes no interactive API requests.
 
-After the first deploy: copy the exact Vercel origin into Render `CLIENT_URL` and redeploy the API.
+For private staging only: copy the exact Vercel origin into Render `CLIENT_URL` and redeploy the API.
 
 ## Alternative: your own domain
 `app.example.com` (Vercel) + `api.example.com` (Render) are the same site. Then: `VITE_API_URL=https://api.example.com/api` in Vercel, remove the `/api` rewrite from `client/vercel.json`, and set `TRUST_PROXY_HOPS=1` in Render.
 
 ## Production verification (do these once, by hand)
-1. Open the Vercel site; public pages load and refreshing `/admin` or `/customer` does not 404.
+1. Open the Vercel site; public pages load and refreshing `/admin` or `/customer` redirects to the public project overview.
 2. `https://<your-vercel-domain>/api/health` answers `Paramount Bank API is running` (this proves the proxy works).
-3. Log in as admin in **Safari** or a private window (checks first-party cookies).
-4. Request a password reset for a test customer and confirm the email arrives and the link opens `/reset-password`.
-5. Upload a test document as a customer, redeploy the API on Render, and confirm the document still downloads (proves Cloudinary storage).
-6. Submit a test account application and confirm it shows in Admin > Account Applications.
-7. Make a deposit, a withdrawal and a transfer on test accounts; download a receipt and a statement.
-8. Run the backend tests only against a separate database whose name contains `test`, never production.
+3. Confirm `/api/auth/login`, `/api/contact`, and `/api/account-applications` return `503` in public portfolio mode.
+4. Confirm `/login`, `/forgot-password`, and `/reset-password` redirect to the project overview and no public page contains credential fields.
+5. The complete authenticated workflows (logins, account operations, uploads, email, transfers, approvals, statements) must be tested locally or in a private staging deployment with synthetic data and `PUBLIC_PORTFOLIO_MODE=false`.
+6. Run backend tests only against a separate database whose name contains `test`, never production.
 
 ## What was NOT verified live (needs your accounts)
-Real Cloudinary uploads, real SMTP delivery, the Vercel -> Render proxy and `TRUST_PROXY_HOPS=2`, and Render/Vercel builds were not run, because they need your accounts. Steps 2-5 above check each one.
+The Vercel and Render deployments, Vercel-to-Render health proxy, and Search Console review were not run from this audit environment. Cloudinary and SMTP are not required in public portfolio mode; test them only in private staging with synthetic data.

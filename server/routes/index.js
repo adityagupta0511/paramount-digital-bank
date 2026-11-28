@@ -3,7 +3,7 @@ const router = require("express").Router();
 router.get("/health", (_req, res) =>
   res.json({
     success: true,
-    message: "Paramount Bank API is running",
+    message: "Paramount Digital Banking Demo API is running",
   }),
 );
 
