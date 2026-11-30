@@ -2,7 +2,6 @@ services:
   - type: web
     name: paramount-bank-api
     runtime: node
-    plan: free
     rootDir: server
     buildCommand: npm ci
     startCommand: npm start
@@ -10,8 +9,6 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
-      - key: PUBLIC_PORTFOLIO_MODE
-        value: "true"
       - key: DB_URL
         sync: false
       - key: JWT_SECRET
@@ -33,3 +30,16 @@ services:
         sync: false
       - key: CLOUDINARY_API_SECRET
         sync: false
+      # Password-reset emails are sent through SMTP (without it nobody can reset a password in production).
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: BCRYPT_ROUNDS
+        value: "12"

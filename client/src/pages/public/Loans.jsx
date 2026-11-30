@@ -16,46 +16,46 @@ import { Link } from "react-router-dom";
 const loanTypes = [
   {
     icon: UserRound,
-    title: "Sample Personal Loan UI",
+    title: "Personal Loan",
     description:
-      "Illustrative content only. No loan products or offers are available.",
+      "Explore financing options for personal expenses, unexpected needs, and important life events.",
     features: [
-      "Sample summary card",
-      "Illustrative detail section",
-      "Non-functional interface example",
+      "Flexible usage",
+      "Simple enquiry process",
+      "Customer-focused assistance",
     ],
   },
   {
     icon: Home,
-    title: "Sample Home Loan UI",
+    title: "Home Loan",
     description:
-      "Illustrative content only. No loan products or offers are available.",
+      "Learn about financing options that can help you plan your journey towards owning a home.",
     features: [
-      "Sample information layout",
-      "Illustrative content block",
-      "Non-functional interface example",
+      "Home purchase financing",
+      "Property-related guidance",
+      "Loan information and assistance",
     ],
   },
   {
     icon: GraduationCap,
-    title: "Sample Education Loan UI",
+    title: "Education Loan",
     description:
-      "Illustrative content only. No loan products or offers are available.",
+      "Explore education financing options designed to support academic and professional aspirations.",
     features: [
-      "Sample information layout",
-      "Illustrative content block",
-      "Non-functional interface example",
+      "Higher education financing",
+      "Course-related expenses",
+      "Education funding guidance",
     ],
   },
   {
     icon: BriefcaseBusiness,
-    title: "Sample Business Loan UI",
+    title: "Business Loan",
     description:
-      "Illustrative content only. No loan products or offers are available.",
+      "Discover financing options for business requirements, expansion plans, and working capital needs.",
     features: [
-      "Sample information layout",
-      "Illustrative content block",
-      "Non-functional interface example",
+      "Business funding information",
+      "Growth-related financing",
+      "Business enquiry assistance",
     ],
   },
 ];
@@ -63,44 +63,44 @@ const loanTypes = [
 const benefits = [
   {
     icon: BadgeIndianRupee,
-    title: "Sample Category Cards",
+    title: "Financing Options",
     description:
-      "Review sample cards and content layout in a fictional interface.",
+      "Explore different loan categories based on your financial requirements.",
   },
   {
     icon: ShieldCheck,
-    title: "No Financial Guidance",
+    title: "Guidance & Support",
     description:
-      "This project does not provide financial guidance or loan services.",
+      "Get assistance in understanding loan-related information and requirements.",
   },
   {
     icon: Clock,
-    title: "Frontend-only Example",
+    title: "Convenient Enquiry",
     description:
-      "No bank or financing provider is connected to this demonstration.",
+      "Connect with the bank to discuss available financing options.",
   },
 ];
 
 const faqs = [
   {
-    question: "What does this sample interface demonstrate?",
+    question: "What types of loans are available?",
     answer:
-      "The cards are illustrative UI content only. No loans, credit, or financing are offered.",
+      "You can explore information about personal, home, education, and business loans on this page. Actual availability and terms must be confirmed with the bank.",
   },
   {
-    question: "Does this page collect documents?",
+    question: "What documents are generally required for a loan?",
     answer:
-      "No documents are collected for a loan. This page is only a front-end demonstration.",
+      "Requirements depend on the loan category and applicant profile. Identity, address, income, and supporting documents may be requested by the bank.",
   },
   {
-    question: "Does this page assess eligibility?",
+    question: "How is loan eligibility determined?",
     answer:
-      "No eligibility assessment or credit check is performed by this application.",
+      "Eligibility may depend on income, repayment capacity, credit history, existing obligations, and the bank's applicable lending policies.",
   },
   {
-    question: "Can I apply for a loan here?",
+    question: "Can I apply for a loan online?",
     answer:
-      "No loan application, eligibility assessment, or financing service is available. This page contains sample interface content only.",
+      "This page currently provides loan information only. Online loan application functionality is not available unless supported by a dedicated application process.",
   },
 ];
 
@@ -114,17 +114,17 @@ export default function Loans() {
 
         <div className="relative mx-auto max-w-7xl">
           <p className="mb-5 font-semibold uppercase tracking-[0.25em] text-amber-400">
-            Illustrative UI Module
+            Loans & Financing
           </p>
 
           <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-6xl">
-            Explore a Sample{" "}
-            <span className="text-amber-400">Loan Information Interface.</span>
+            Take the Next Step Towards Your{" "}
+            <span className="text-amber-400">Financial Goals.</span>
           </h1>
 
           <p className="mt-7 max-w-2xl text-base leading-8 text-slate-300 md:text-lg">
-            This page is an illustrative interface for a banking software portfolio project. It does not offer
-            loans, credit, or financial advice.
+            Explore different financing options for your personal needs,
+            education, home ownership, and business plans.
           </p>
 
           <div className="mt-9 flex flex-wrap gap-4">
@@ -132,7 +132,7 @@ export default function Loans() {
               href="#loan-options"
               className="inline-flex items-center gap-2 rounded-lg bg-amber-500 px-7 py-3.5 font-semibold text-white transition hover:bg-amber-600"
             >
-              View Sample Loan Categories <ArrowRight size={18} />
+              Explore Loan Options <ArrowRight size={18} />
             </a>
 
             <Link
@@ -150,15 +150,16 @@ export default function Loans() {
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-14 max-w-2xl text-center">
             <p className="mb-4 font-semibold uppercase tracking-widest text-amber-600">
-              SAMPLE UI CONTENT
+              Explore Your Options
             </p>
 
             <h2 className="text-3xl font-bold text-[#071b33] md:text-4xl">
-              Illustrative Loan UI Categories
+              Find a Loan That Fits Your Needs
             </h2>
 
             <p className="mt-4 leading-7 text-slate-600">
-              Review sample card layouts used to demonstrate how a financial-category interface can be presented. No products, offers, eligibility checks, or applications are available.
+              Learn about different financing categories and find the
+              information relevant to your financial goals.
             </p>
           </div>
 
@@ -227,8 +228,8 @@ export default function Loans() {
             </h2>
 
             <p className="mt-4 leading-7 text-slate-600">
-              Review illustrative interface components. This page does not provide
-              financial advice or connect to a lender.
+              Understand your options and get the information you need before
+              making a financial decision.
             </p>
           </div>
 
@@ -268,20 +269,20 @@ export default function Loans() {
             </p>
 
             <h2 className="text-3xl font-bold leading-tight text-[#071b33] md:text-4xl">
-              Illustrative Eligibility UI
+              Understand Loan Eligibility & Documentation
             </h2>
 
             <p className="mt-5 leading-8 text-slate-600">
-              This section demonstrates how informational content can be displayed.
-              No eligibility checks or credit assessments are performed.
+              Loan eligibility and documentation requirements vary according
+              to the loan type and the applicant's financial profile.
             </p>
 
             <div className="mt-8 space-y-4">
               {[
-                "Sample information panel",
-                "Illustrative status indicators",
-                "Example document checklist UI",
-                "No real credit or eligibility checks",
+                "Identity and address verification",
+                "Income and employment information",
+                "Relevant financial documents",
+                "Credit history and repayment capacity",
               ].map((item) => (
                 <div key={item} className="flex items-start gap-3">
                   <CheckCircle2
@@ -294,7 +295,8 @@ export default function Loans() {
             </div>
 
             <p className="mt-7 text-sm leading-6 text-slate-500">
-              These are illustrative interface elements only. No bank or lender is connected.
+              These are general examples, not a confirmed document checklist.
+              Contact the bank for the exact requirements.
             </p>
           </div>
 
@@ -304,19 +306,19 @@ export default function Loans() {
             </div>
 
             <h3 className="mt-8 text-3xl font-bold">
-              Explore the UI Demonstration
+              Make Informed Financial Decisions
             </h3>
 
             <p className="mt-5 leading-8 text-slate-300">
-              This section is sample content for a portfolio project. No financial
-              decisions, loan applications, or credit checks are supported.
+              Compare your requirements, understand applicable terms, and
+              review your repayment capacity before choosing a loan.
             </p>
 
             <Link
               to="/contact"
               className="mt-8 inline-flex items-center gap-2 rounded-lg bg-amber-500 px-7 py-3.5 font-semibold text-white transition hover:bg-amber-600"
             >
-              Project Details <ArrowRight size={18} />
+              Contact the Bank <ArrowRight size={18} />
             </Link>
           </div>
         </div>
@@ -331,7 +333,7 @@ export default function Loans() {
             </p>
 
             <h2 className="text-3xl font-bold text-[#071b33] md:text-4xl">
-              Sample UI Questions
+              Loan Related Questions
             </h2>
           </div>
 
@@ -367,11 +369,12 @@ export default function Loans() {
       <section className="px-6 py-20 text-center md:py-24">
         <div className="mx-auto max-w-3xl">
           <h2 className="text-3xl font-bold text-[#071b33] md:text-4xl">
-            Questions About This Sample UI?
+            Have Questions About Our Loan Options?
           </h2>
 
           <p className="mt-5 leading-7 text-slate-600">
-            This page is an illustrative interface only. No financing or financial assistance is available.
+            Contact Paramount Bank to learn more about the financing
+            information and assistance available.
           </p>
 
           <Link

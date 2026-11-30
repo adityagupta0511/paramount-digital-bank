@@ -17,7 +17,7 @@ const sections = [
     icon: UserCheck,
     title: "1. Acceptance of Terms",
     content:
-      "By accessing or using the Paramount Digital Banking Demo portfolio website, you acknowledge that you have read and understood these terms. If you do not agree with these terms, please discontinue using the website.",
+      "By accessing or using the Paramount Bank demonstration website, you acknowledge that you have read and understood these terms. If you do not agree with these terms, please discontinue using the website.",
   },
   {
     icon: ShieldCheck,
@@ -29,13 +29,13 @@ const sections = [
     icon: LockKeyhole,
     title: "3. Account Security",
     content:
-      "The public portfolio deployment does not provide a visitor sign-in page. Do not enter real passwords, OTPs, PINs, account numbers, identity documents, or other sensitive information.",
+      "Users are responsible for keeping their login credentials confidential. Do not share passwords or authentication details with others. Always log out after using the application on a shared device.",
   },
   {
     icon: FileText,
     title: "4. User Responsibilities",
     content:
-      "Visitors may browse the public project pages and use the local-only sample interactions. Do not submit real personal or financial information or attempt to access private application endpoints.",
+      "Users agree to provide accurate information when using the demonstration application, avoid unauthorized access, and not attempt to disrupt, damage, or misuse the application's functionality.",
   },
   {
     icon: Scale,
@@ -59,7 +59,7 @@ const sections = [
     icon: LockKeyhole,
     title: "8. Privacy",
     content:
-      "The public showcase does not send sample enquiry or account-category form contents to the backend. Hosting providers may process standard technical request logs. Please do not submit sensitive personal, financial, or banking information.",
+      "Information entered into the demonstration application may be processed for its intended testing and demonstration functionality. Please do not submit sensitive personal, financial, or banking information.",
   },
 ];
 
@@ -72,12 +72,6 @@ const Terms = () => {
         <div className="absolute -bottom-28 -left-20 h-80 w-80 rounded-full bg-amber-500/10 blur-3xl" />
 
         <div className="relative mx-auto max-w-7xl">
-          <div role="note" className="mb-8 max-w-3xl rounded-xl border border-amber-300 bg-amber-50 p-5 text-sm leading-6 text-amber-950">
-            <strong className="block">Important: this is a fictional educational portfolio project.</strong>
-            Paramount Digital Banking Demo is not a bank, lender, payment provider, or licensed financial institution.
-            It is not affiliated with any real financial institution. All accounts, balances, customers,
-            transfers, and transactions are simulated. Never enter real credentials or personal/financial information.
-          </div>
           <div className="mb-6 flex items-center gap-2 text-sm text-amber-300">
             <FileText size={18} />
             <span>Legal Information</span>

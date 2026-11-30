@@ -7,7 +7,7 @@ const AdminLogin = () => {
       <LoginForm
         role="admin"
         title="Admin Login"
-        subtitle="Sign in to the simulated admin dashboard"
+        subtitle="Sign in to manage Paramount Bank"
       />
     </div>
   );

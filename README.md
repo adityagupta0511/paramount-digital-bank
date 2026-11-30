@@ -1,12 +1,4 @@
 # Paramount Bank – Net Banking
-## Public portfolio deployment safety
-
-The hosted Vercel/Render deployment is configured as a **public portfolio showcase**, not an online banking service. `VITE_PUBLIC_PORTFOLIO_MODE=true` removes public sign-in and password-recovery routes from the frontend. `PUBLIC_PORTFOLIO_MODE=true` on Render exposes only `/api/health`; all other API routes return `503`. Sample Contact and Account pages run locally in the browser and do not send form data.
-
-The complete admin, employee, customer, authentication, and banking modules remain in this repository for local development and private staging. To run the full application locally, set `VITE_PUBLIC_PORTFOLIO_MODE=false` in the client environment and `PUBLIC_PORTFOLIO_MODE=false` in the server environment, use a disposable MongoDB database, and use fictional test data only. Never use real customer or financial data.
-
-
-> **Educational portfolio project only.** Paramount Digital Bank is a fictional banking-workflow simulation, not a real bank, lender, payment provider, or licensed financial institution. It is not affiliated with any real financial institution. All users, accounts, balances, deposits, withdrawals, transfers, statements, and transactions are demo data. Never enter real credentials, OTPs, PINs, card details, identity documents, or personal/financial information. Do not use this project for real financial activity.
 
 Node.js + Express + MongoDB (Mongoose) API in `server/`, and a React + Vite + Tailwind web app in `client/` (public website, and separate admin, employee and customer portals). One continuous project: every phase is built on top of the last.
 
@@ -46,7 +38,7 @@ Node.js 20 or newer (tested on 22), npm, and MongoDB 6 or newer **running as a r
     cp .env.example .env      # VITE_API_URL=http://localhost:8080/api
     npm run dev               # http://localhost:5173  (start the API first)
 
-For local full-app development only (with `VITE_PUBLIC_PORTFOLIO_MODE=false`): http://localhost:5173/login/admin, `/login/employee`, `/login/customer`. The public hosted build intentionally redirects these paths to the project overview.
+Logins: http://localhost:5173/login/admin, `/login/employee`, `/login/customer`.
 Customers and employees created by an admin get a temporary password and are made to choose their own at first login.
 
 ## Document storage (customer documents, profile images, bank logo)
@@ -105,7 +97,7 @@ Full steps are in **DEPLOYMENT.md**. In short:
 - Render: create a Blueprint from `render.yaml`, then fill in `DB_URL`, `CLIENT_URL`, the three `CLOUDINARY_*` values and the `SMTP_*` values.
 - Vercel: Root Directory `client`. `client/.env.production` already sets `VITE_API_URL=/api` and `client/vercel.json` forwards `/api/*` to the Render service, so the browser only talks to your Vercel domain and login cookies are first-party (they work in Safari and Chrome with strict cookie settings).
 - If Render gives your service a URL other than `https://paramount-bank-api.onrender.com`, change the one `destination` line in `client/vercel.json`.
-- Single-page-app routing is already set up (`client/vercel.json`, `client/public/_redirects`).
+- Single-page-app routing is already set up in `client/vercel.json`.
 
 ### 3. Other hosts / same-site domains
 If both apps share a domain (`app.example.com` + `api.example.com`) you do not need the proxy: set `VITE_API_URL=https://api.example.com/api`, keep `COOKIE_SAMESITE=lax` and `TRUST_PROXY_HOPS=1`.

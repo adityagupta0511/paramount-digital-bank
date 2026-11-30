@@ -18,7 +18,7 @@ Everything below was run in the build environment (Node 22, MongoDB 7 replica se
 | Document storage | **Pass (local) / Not live-tested (Cloudinary)** | Local driver verified in the browser and tests. Cloudinary driver verified only with a fake Cloudinary (9 tests: private `authenticated` upload, signed download, failure handling, access control, env validation). Needs real credentials to confirm. |
 | Security | **Pass** | 23 automated security tests (every non-public route needs login, admin routes 403 for other roles, JWT forgery / alg-none / HS512 / expired, CSRF, NoSQL injection, CORS, headers, rate limiting, per-IP lock-out, reset-token single use, error leakage, upload content checks). `npm audit`: 0 vulnerabilities in server and client (including dev tools). |
 | Frontend build | **Pass** | `npm run build` succeeds. One chunk is 780 KB (loads slower; not an error). |
-| Frontend unit tests | **Pass** | 39 tests, 6 files (`npm test` in `client`). Mutation check: breaking the idempotency-key reuse and the forced-password redirect makes tests fail. |
+| Frontend unit tests | **Pass** | 41 tests, 7 files (`npm test` in `client`). Mutation check: breaking the idempotency-key reuse and the forced-password redirect makes tests fail. |
 | Backend tests | **Pass** | `npm test` in `server`: **146 tests, 146 pass, 0 fail, 0 skipped**, one file at a time. |
 | Browser end-to-end | **Pass** | **122 checks, 0 failures** in the final ordered run (18 + 18 + 26 + 20 + 23 + 17). |
 | Deployment readiness | **Partly verified** | `render.yaml`, `client/vercel.json`, `client/.env.production`, env examples, health check, start / build scripts are consistent and the build runs. **Not live-tested:** Render and Vercel builds, the Vercel-to-Render proxy and `TRUST_PROXY_HOPS=2`, Cloudinary, SMTP delivery. Checklist in DEPLOYMENT.md. |
@@ -37,6 +37,12 @@ Everything below was run in the build environment (Node 22, MongoDB 7 replica se
 11. **Cross-site cookie risk** (Vercel + Render): `/api` is now forwarded through Vercel so cookies are first-party; `TRUST_PROXY_HOPS` added so rate limits and lock-outs still work per visitor.
 12. `render.yaml` had no SMTP settings (no reset emails in production) and `.gitignore` would have excluded `client/.env.production`. Fixed.
 
+## Chrome "Dangerous site" warning on the deployed site
+Reported after the first deployment. It is a Google Safe Browsing decision about the public address, not an application error, and it cannot be removed by code. Changes made: a visible "demonstration project, not a real bank" notice on every public page, the login forms and the account-application form; page title and description say "Demo"; `robots.txt` keeps the private areas out of search; 122 browser checks and 41 unit tests were rerun after the change. The steps to get the warning lifted (Search Console review, "Report incorrect phishing warning", custom domain) are in DEPLOYMENT.md. Whether Google lifts it is outside our control and was not tested.
+
+## Cleanup in this version
+Removed the stale folders `branding-backup/` and `currency-integration-backup/` (old copies of files that are now part of the app; nothing referenced them), an empty `App.css`, and empty placeholder folders in `client/src`.
+
 ## Known limitations and risks
 - **Not live-tested:** Cloudinary, SMTP, Render / Vercel deploys, the proxy setup, `TRUST_PROXY_HOPS=2` (see DEPLOYMENT.md steps 2-5).
 - Browser tests ran in Firefox only. Layout was checked at desktop size only; mobile layouts were not tested.
@@ -46,8 +52,3 @@ Everything below was run in the build environment (Node 22, MongoDB 7 replica se
 - Unit tests cover the new screens; the older admin / employee pages are covered by the browser tests only.
 - Email notifications are fire-and-forget (no retry queue). No virus scanning of uploads (file type is checked by content).
 - Credentials that were in the original ZIP must be rotated by you (DEPLOYMENT.md). They were not copied into the final ZIP.
-
-
-## Review update — 23 November 2026
-
-The historical test results above describe the previous tested build; they do not certify the current ZIP after the review changes. The current review copy includes transaction coordination for currency/account creation and a regression test, but those database-backed tests have not yet been executed in this environment. The historical review note below mentioned Multer 1.4.5-lts.2. In the ZIP supplied for the current audit, both `server/package.json` and `server/package-lock.json` resolve Multer 2.5.0. A fresh `npm audit` still needs to be run in the target environment before treating the dependency set as security-cleared.

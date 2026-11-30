@@ -7,7 +7,7 @@ const EmployeeLogin = () => {
       <LoginForm
         role="employee"
         title="Employee Login"
-        subtitle="Sign in to the simulated employee dashboard"
+        subtitle="Sign in to access your employee portal"
       />
     </div>
   );

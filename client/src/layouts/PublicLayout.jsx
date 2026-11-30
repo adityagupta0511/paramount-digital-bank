@@ -1,11 +1,17 @@
 
+import DemoNotice from "../components/common/DemoNotice";
 import { useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 
 import {
+  Landmark,
   Menu,
   X,
+  ChevronDown,
   ArrowRight,
+  Facebook,
+  Instagram,
+  Linkedin,
   Mail,
   Phone,
   MapPin,
@@ -13,29 +19,25 @@ import {
 
 const PublicLayout = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
 
   const closeMenus = () => {
     setMobileMenuOpen(false);
+    setLoginOpen(false);
   };
 
   const navLinks = [
     { name: "Home", path: "/" },
-    { name: "Project", path: "/about" },
-    { name: "Demo Modules", path: "/services" },
-    { name: "Sample UI", path: "/loans" },
+    { name: "About Us", path: "/about" },
+    { name: "Services", path: "/services" },
+    { name: "Loans", path: "/loans" },
     { name: "Contact", path: "/contact" },
   ];
 
   return (
     <div className="min-h-screen bg-white">
-      <div
-        role="note"
-        aria-label="Educational demo notice"
-        className="bg-amber-100 px-4 py-3 text-center text-xs font-semibold leading-5 text-amber-950 sm:text-sm"
-      >
-        EDUCATIONAL PORTFOLIO DEMO — A FICTIONAL PROJECT, NOT A REAL BANK OR FINANCIAL INSTITUTION.
-        Not affiliated with any real bank. All accounts and transactions are simulated. Use test data only.
-      </div>
+      <DemoNotice variant="banner" />
+
       {/* Header */}
       <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 shadow-sm backdrop-blur-lg">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
@@ -47,7 +49,7 @@ const PublicLayout = () => {
           >
             <img
               src="/logo.svg"
-              alt="Paramount Digital Banking Demo — Educational Portfolio Project"
+              alt="Paramount Digital Bank"
               className="h-14 w-auto max-w-[280px] object-contain"
             />
           </Link>
@@ -72,13 +74,60 @@ const PublicLayout = () => {
             ))}
           </nav>
 
-          {/* Portfolio project action */}
+          {/* Desktop Actions */}
           <div className="hidden items-center gap-3 lg:flex">
+            {/* Login Dropdown */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setLoginOpen(!loginOpen)}
+                className="flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-slate-700 transition hover:bg-slate-100"
+              >
+                Login
+
+                <ChevronDown
+                  size={16}
+                  className={`transition ${
+                    loginOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {loginOpen && (
+                <div className="absolute right-0 top-14 w-52 overflow-hidden rounded-xl border border-slate-100 bg-white py-2 shadow-xl">
+                  <Link
+                    to="/login/customer"
+                    onClick={closeMenus}
+                    className="block px-5 py-3 text-sm font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-700"
+                  >
+                    Customer Login
+                  </Link>
+
+                  <Link
+                    to="/login/employee"
+                    onClick={closeMenus}
+                    className="block px-5 py-3 text-sm font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-700"
+                  >
+                    Employee Login
+                  </Link>
+
+                  <Link
+                    to="/login/admin"
+                    onClick={closeMenus}
+                    className="block px-5 py-3 text-sm font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-700"
+                  >
+                    Admin Login
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* Open Account Button */}
             <Link
-              to="/about"
+              to="/open-account"
               className="inline-flex items-center gap-2 rounded-xl bg-amber-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-amber-600/20 transition hover:bg-amber-700"
             >
-              Project Overview
+              Open an Account
               <ArrowRight size={16} />
             </Link>
           </div>
@@ -118,14 +167,56 @@ const PublicLayout = () => {
               ))}
             </nav>
 
-            <div className="mt-5">
+            {/* Mobile Actions */}
+            <div className="mt-5 grid grid-cols-2 gap-3">
               <Link
-                to="/about"
+                to="/login/customer"
                 onClick={closeMenus}
-                className="block rounded-lg bg-amber-600 px-4 py-3 text-center text-sm font-bold text-white"
+                className="rounded-lg border border-amber-600 px-4 py-3 text-center text-sm font-bold text-amber-700"
               >
-                Project Overview
+                Login
               </Link>
+
+              <Link
+                to="/open-account"
+                onClick={closeMenus}
+                className="rounded-lg bg-amber-600 px-4 py-3 text-center text-sm font-bold text-white"
+              >
+                Open an Account
+              </Link>
+            </div>
+
+            {/* Other Login Options */}
+            <div className="mt-5 border-t border-slate-100 pt-4">
+              <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-400">
+                Portal Login
+              </p>
+
+              <div className="flex flex-wrap gap-4 text-xs font-medium text-slate-500">
+                <Link
+                  to="/login/customer"
+                  onClick={closeMenus}
+                  className="hover:text-amber-700"
+                >
+                  Customer Login
+                </Link>
+
+                <Link
+                  to="/login/employee"
+                  onClick={closeMenus}
+                  className="hover:text-amber-700"
+                >
+                  Employee Login
+                </Link>
+
+                <Link
+                  to="/login/admin"
+                  onClick={closeMenus}
+                  className="hover:text-amber-700"
+                >
+                  Admin Login
+                </Link>
+              </div>
             </div>
           </div>
         )}
@@ -144,24 +235,29 @@ const PublicLayout = () => {
             <Link to="/" className="flex items-center gap-3">
               <img
                 src="/logo-light.svg"
-                alt="Paramount Digital Banking Demo — Educational Portfolio Project"
+                alt="Paramount Digital Bank"
                 className="h-16 w-auto max-w-[290px] object-contain"
               />
             </Link>
 
             <p className="mt-6 text-sm leading-7 text-slate-400">
-              An educational banking-workflow simulation built as a software
-              engineering portfolio project. No real banking services are offered.
+              Experience convenient digital banking with Paramount Digital Bank.
+              Manage your banking activities through a simple and secure
+              digital experience.
             </p>
 
-            <a
-              href="https://github.com/adityagupta0511/paramount-digital-bank"
-              target="_blank"
-              rel="noreferrer"
-              className="mt-6 inline-flex items-center rounded-lg border border-white/15 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:border-amber-400 hover:text-amber-400"
-            >
-              View Source on GitHub
-            </a>
+            <div className="mt-6 flex gap-3">
+              {[Facebook, Instagram, Linkedin].map((Icon, index) => (
+                <a
+                  key={index}
+                  href="#social"
+                  aria-label={`Social media link ${index + 1}`}
+                  className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/5 text-slate-300 transition hover:bg-amber-600 hover:text-white"
+                >
+                  <Icon size={19} />
+                </a>
+              ))}
+            </div>
           </div>
 
           {/* Quick Links */}
@@ -185,13 +281,13 @@ const PublicLayout = () => {
 
               <li>
                 <Link className="hover:text-amber-400" to="/services">
-                  Project Modules
+                  Our Services
                 </Link>
               </li>
 
               <li>
                 <Link className="hover:text-amber-400" to="/loans">
-                  Sample Loan UI
+                  Loans
                 </Link>
               </li>
 
@@ -203,22 +299,22 @@ const PublicLayout = () => {
 
               <li>
                 <Link className="hover:text-amber-400" to="/open-account">
-                  Demo Application
+                  Open an Account
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Demo Modules */}
+          {/* Banking Services */}
           <div>
             <h3 className="text-lg font-bold">
-              Demo Modules
+              Banking Services
             </h3>
 
             <ul className="mt-6 space-y-4 text-sm text-slate-400">
               <li>
                 <Link className="hover:text-amber-400" to="/services">
-                  Sample Accounts
+                  Savings Accounts
                 </Link>
               </li>
 
@@ -236,13 +332,13 @@ const PublicLayout = () => {
 
               <li>
                 <Link className="hover:text-amber-400" to="/loans">
-                  Sample Loan UI
+                  Loan Services
                 </Link>
               </li>
 
               <li>
-                <Link className="hover:text-amber-400" to="/about">
-                  Project Architecture
+                <Link className="hover:text-amber-400" to="/login/customer">
+                  Customer Portal
                 </Link>
               </li>
             </ul>
@@ -257,7 +353,7 @@ const PublicLayout = () => {
             <div className="mt-6 space-y-5 text-sm text-slate-400">
               <div className="flex items-start gap-3">
                 <Mail size={19} className="mt-1 shrink-0 text-amber-400" />
-                <span>No customer support — educational project</span>
+                <span>support@paramountbank.example</span>
               </div>
 
               <div className="flex items-start gap-3">
@@ -267,7 +363,7 @@ const PublicLayout = () => {
 
               <div className="flex items-start gap-3">
                 <MapPin size={19} className="mt-1 shrink-0 text-amber-400" />
-                <span>Online portfolio project — no physical branches</span>
+                <span>India</span>
               </div>
             </div>
           </div>
@@ -277,7 +373,7 @@ const PublicLayout = () => {
         <div className="border-t border-white/10">
           <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-6 text-center text-xs text-slate-500 sm:flex-row sm:text-left">
             <p>
-              © {new Date().getFullYear()} Paramount Digital Bank — Educational Portfolio Demo. Not a real financial institution.
+              © {new Date().getFullYear()} Paramount Digital Bank. All rights reserved.
             </p>
 
             <div className="flex gap-6">

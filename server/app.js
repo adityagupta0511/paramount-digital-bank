@@ -31,18 +31,6 @@ app.use(globalLimiter);
 app.use(express.json({ limit: "10kb" }));
 app.use(cookieParser());
 app.use(sanitize);
-// In the public portfolio deployment, expose only the health endpoint.
-// The complete authenticated banking API remains available for local development
-// and private deployments when PUBLIC_PORTFOLIO_MODE=false.
-app.use("/api", (req, res, next) => {
-  if (env.publicPortfolioMode && req.path !== "/health") {
-    return res.status(503).json({
-      success: false,
-      message: "Interactive API features are disabled on this public portfolio deployment.",
-    });
-  }
-  next();
-});
 app.use("/api", csrf, routes);
 
 app.use(notFoundHandler);

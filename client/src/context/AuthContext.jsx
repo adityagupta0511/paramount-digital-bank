@@ -16,11 +16,6 @@ export const AuthProvider = ({ children }) => {
 
   // Restore logged-in user when the app loads
   useEffect(() => {
-    if (import.meta.env.VITE_PUBLIC_PORTFOLIO_MODE === "true") {
-      setLoading(false);
-      return;
-    }
-
     const restoreSession = async () => {
       try {
         const response = await api.get("/auth/me");
@@ -42,10 +37,6 @@ export const AuthProvider = ({ children }) => {
 
   // Login
   const login = async ({ identifier, password, role }) => {
-    if (import.meta.env.VITE_PUBLIC_PORTFOLIO_MODE === "true") {
-      throw new Error("Sign-in is disabled on the public portfolio demo.");
-    }
-
     const response = await api.post("/auth/login", {
       identifier,
       password,

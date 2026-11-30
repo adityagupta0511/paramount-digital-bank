@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import {
   Mail,
@@ -9,66 +10,77 @@ import {
   Headphones,
   ArrowRight,
   CheckCircle2,
+  AlertCircle,
+  Loader2,
 } from "lucide-react";
+import { Link } from "react-router-dom";
+import api from "../../services/api";
 
 const contactInfo = [
   {
     icon: Mail,
-    title: "Project Enquiries",
-    value: "No customer support",
-    description: "Educational project enquiries only",
+    title: "Email Support",
+    value: "Support details to be confirmed",
+    description: "For general enquiries and assistance",
   },
   {
     icon: Phone,
-    title: "Phone Contact",
-    value: "Not provided",
-    description: "No phone support is available",
+    title: "Phone Support",
+    value: "Contact details coming soon",
+    description: "For banking-related assistance",
   },
   {
     icon: MapPin,
-    title: "Project Location",
-    value: "Online portfolio project",
-    description: "No physical bank branches exist",
+    title: "Our Location",
+    value: "India",
+    description: "Branch and office details to be confirmed",
   },
   {
     icon: Clock,
-    title: "Service Hours",
-    value: "Not applicable",
-    description: "This is not a financial service",
+    title: "Working Hours",
+    value: "To be confirmed",
+    description: "Please contact the bank for availability",
   },
 ];
 
 const faqs = [
   {
-    question: "How can I access the demo dashboard?",
+    question: "How can I access my bank account?",
     answer:
-      "The dashboard is part of an educational software project. Access requires authorized demo credentials.",
+      "Existing customers can access their account through the customer login portal using their registered login credentials.",
   },
   {
-    question: "Can I make a real transaction?",
+    question: "How can I get help with a transaction?",
     answer:
-      "No. All banking operations are intended for software demonstration purposes only.",
+      "Contact the bank through its verified support channel and provide the relevant transaction reference. Never share your password or OTP.",
   },
   {
-    question: "Can I open a real bank account?",
+    question: "How can I open a bank account?",
     answer:
-      "No. The account page demonstrates a simulated account-request workflow only.",
+      "Please explore our Open an Account page to understand the account-opening process.",
   },
   {
-    question: "Does this project provide customer support?",
+    question: "How can I contact customer support?",
     answer:
-      "No. This is a portfolio project and does not provide banking or financial services.",
+      "You can submit your enquiry using the contact form on this page.",
   },
 ];
 
 const initialForm = {
+  name: "",
+  email: "",
+  phone: "",
   subject: "",
   message: "",
 };
 
 export default function Contact() {
   const [form, setForm] = useState(initialForm);
-  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [feedback, setFeedback] = useState({
+    type: "",
+    message: "",
+  });
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -78,36 +90,59 @@ export default function Contact() {
       [name]: value,
     }));
 
-    setSubmitted(false);
+    if (feedback.message) {
+      setFeedback({ type: "", message: "" });
+    }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setFeedback({ type: "", message: "" });
 
-    // Demonstration only: no API request or data transmission.
-    setSubmitted(true);
-    setForm(initialForm);
+    setLoading(true);
+
+    try {
+      const response = await api.post("/contact", form);
+
+      setFeedback({
+        type: "success",
+        message:
+          response.data?.message ||
+          "Your enquiry has been submitted successfully.",
+      });
+
+      setForm(initialForm);
+    } catch (error) {
+      setFeedback({
+        type: "error",
+        message:
+          error.response?.data?.message ||
+          "Unable to submit your enquiry. Please try again.",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <main className="bg-white text-slate-800">
+      {/* Hero */}
       <section className="relative overflow-hidden bg-[#071b33] px-6 py-24 text-white md:py-28">
         <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-amber-500/10 blur-3xl" />
         <div className="absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-amber-500/10 blur-3xl" />
 
         <div className="relative mx-auto max-w-7xl">
           <p className="mb-5 font-semibold uppercase tracking-[0.25em] text-amber-400">
-            Project Enquiry
+            Contact Paramount Bank
           </p>
 
           <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-6xl">
-            Questions About the{" "}
-            <span className="text-amber-400">Project?</span>
+            We're Here to <span className="text-amber-400">Help You.</span>
           </h1>
 
           <p className="mt-7 max-w-2xl text-base leading-8 text-slate-300 md:text-lg">
-            Learn more about this educational portfolio project.
-            This page is not a bank support channel.
+            Have a question or need assistance with banking services? Send
+            your enquiry and our team can review your message.
           </p>
 
           <div className="mt-9 flex flex-wrap gap-4">
@@ -115,13 +150,20 @@ export default function Contact() {
               href="#contact-information"
               className="inline-flex items-center gap-2 rounded-lg bg-amber-500 px-7 py-3.5 font-semibold text-white transition hover:bg-amber-600"
             >
-              Project Information <ArrowRight size={18} />
+              Contact Information <ArrowRight size={18} />
             </a>
 
+            <Link
+              to="/login/customer"
+              className="rounded-lg border border-white/30 px-7 py-3.5 font-semibold text-white transition hover:bg-white/10"
+            >
+              Customer Login
+            </Link>
           </div>
         </div>
       </section>
 
+      {/* Contact Information */}
       <section
         id="contact-information"
         className="scroll-mt-24 px-6 py-20 md:py-24"
@@ -129,15 +171,15 @@ export default function Contact() {
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-14 max-w-2xl text-center">
             <p className="mb-4 font-semibold uppercase tracking-widest text-amber-600">
-              Project Details
+              Get in Touch
             </p>
 
             <h2 className="text-3xl font-bold text-[#071b33] md:text-4xl">
-              Project Information
+              Contact Information
             </h2>
 
             <p className="mt-4 leading-7 text-slate-600">
-              This page provides information about the software demonstration only.
+              Find the relevant contact information for your enquiries.
             </p>
           </div>
 
@@ -172,6 +214,7 @@ export default function Contact() {
         </div>
       </section>
 
+      {/* Contact Form */}
       <section
         id="contact-form"
         className="bg-slate-50 px-6 py-20 md:py-24"
@@ -179,16 +222,16 @@ export default function Contact() {
         <div className="mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-2">
           <div>
             <p className="mb-4 font-semibold uppercase tracking-widest text-amber-600">
-              Interactive Demonstration
+              Send an Enquiry
             </p>
 
             <h2 className="text-3xl font-bold leading-tight text-[#071b33] md:text-4xl">
-              Explore a Sample Enquiry Form
+              How Can We Help You Today?
             </h2>
 
             <p className="mt-5 leading-8 text-slate-600">
-              This form demonstrates frontend form handling and validation.
-              It does not collect contact details or send information to a server.
+              Complete the form with your contact information and enquiry.
+              Your submission will be stored for review.
             </p>
 
             <div className="mt-8 space-y-5">
@@ -199,10 +242,10 @@ export default function Contact() {
 
                 <div>
                   <h3 className="font-bold text-[#071b33]">
-                    Educational Project
+                    Banking Assistance
                   </h3>
                   <p className="mt-1 text-sm leading-6 text-slate-600">
-                    Built to demonstrate a banking application interface.
+                    Submit your general banking questions through this form.
                   </p>
                 </div>
               </div>
@@ -214,62 +257,144 @@ export default function Contact() {
 
                 <div>
                   <h3 className="font-bold text-[#071b33]">
-                    Local Form Simulation
+                    Account Support
                   </h3>
                   <p className="mt-1 text-sm leading-6 text-slate-600">
-                    Form interactions happen only in the browser.
+                    Existing customers can also access their banking dashboard.
                   </p>
                 </div>
               </div>
             </div>
 
+            <Link
+              to="/login/customer"
+              className="mt-9 inline-flex items-center gap-2 rounded-lg bg-amber-600 px-7 py-3.5 font-semibold text-white transition hover:bg-amber-700"
+            >
+              Go to Customer Portal <ArrowRight size={18} />
+            </Link>
           </div>
 
+          {/* Form */}
           <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-lg sm:p-9">
             <h3 className="text-2xl font-bold text-[#071b33]">
-              Sample Enquiry
+              Send Us a Message
             </h3>
 
             <p className="mt-2 text-sm text-slate-500">
-              Demonstration only. Do not enter personal or confidential information.
+              All fields are required.
             </p>
 
-            {submitted && (
+            {feedback.message && (
               <div
-                role="status"
+                role="alert"
                 aria-live="polite"
-                className="mt-6 flex items-start gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-800"
+                className={`mt-6 flex items-start gap-3 rounded-xl border p-4 text-sm ${
+                  feedback.type === "success"
+                    ? "border-green-200 bg-green-50 text-green-800"
+                    : "border-red-200 bg-red-50 text-red-800"
+                }`}
               >
-                <CheckCircle2 size={20} className="shrink-0" />
-                <p>
-                  Form demonstration completed. No information was transmitted or stored.
-                </p>
+                {feedback.type === "success" ? (
+                  <CheckCircle2 size={20} className="shrink-0" />
+                ) : (
+                  <AlertCircle size={20} className="shrink-0" />
+                )}
+
+                <p>{feedback.message}</p>
               </div>
             )}
 
             <form onSubmit={handleSubmit} className="mt-7 space-y-5">
               <div>
                 <label
+                  htmlFor="contact-name"
+                  className="mb-2 block text-sm font-semibold text-slate-700"
+                >
+                  Full Name
+                </label>
+
+                <input
+                  id="contact-name"
+                  type="text"
+                  name="name"
+                  value={form.name}
+                  onChange={handleChange}
+                  minLength={2}
+                  maxLength={100}
+                  autoComplete="name"
+                  required
+                  placeholder="Enter your full name"
+                  className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-amber-600 focus:ring-2 focus:ring-amber-100"
+                />
+              </div>
+
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="mb-2 block text-sm font-semibold text-slate-700"
+                  >
+                    Email Address
+                  </label>
+
+                  <input
+                    id="contact-email"
+                    type="email"
+                    name="email"
+                    value={form.email}
+                    onChange={handleChange}
+                    maxLength={254}
+                    autoComplete="email"
+                    required
+                    placeholder="you@example.com"
+                    className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-amber-600 focus:ring-2 focus:ring-amber-100"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-phone"
+                    className="mb-2 block text-sm font-semibold text-slate-700"
+                  >
+                    Phone Number
+                  </label>
+
+                  <input
+                    id="contact-phone"
+                    type="tel"
+                    name="phone"
+                    value={form.phone}
+                    onChange={handleChange}
+                    minLength={7}
+                    maxLength={20}
+                    autoComplete="tel"
+                    required
+                    placeholder="Enter phone number"
+                    className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-amber-600 focus:ring-2 focus:ring-amber-100"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
                   htmlFor="contact-subject"
                   className="mb-2 block text-sm font-semibold text-slate-700"
                 >
-                  Enquiry Category
+                  Subject
                 </label>
 
-                <select
+                <input
                   id="contact-subject"
+                  type="text"
                   name="subject"
                   value={form.subject}
                   onChange={handleChange}
+                  minLength={3}
+                  maxLength={120}
                   required
-                  className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none transition focus:border-amber-600 focus:ring-2 focus:ring-amber-100"
-                >
-                  <option value="">Select a category</option>
-                  <option value="Project Overview">Project Overview</option>
-                  <option value="Technology Stack">Technology Stack</option>
-                  <option value="UI Demonstration">UI Demonstration</option>
-                  <option value="Other">Other</option>
-                </select>
+                  placeholder="What is your enquiry about?"
+                  className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-amber-600 focus:ring-2 focus:ring-amber-100"
+                />
               </div>
 
               <div>
@@ -277,7 +402,7 @@ export default function Contact() {
                   htmlFor="contact-message"
                   className="mb-2 block text-sm font-semibold text-slate-700"
                 >
-                  Sample Message
+                  Message
                 </label>
 
                 <textarea
@@ -286,41 +411,50 @@ export default function Contact() {
                   value={form.message}
                   onChange={handleChange}
                   minLength={10}
-                  maxLength={500}
+                  maxLength={2000}
                   rows={5}
                   required
-                  placeholder="Write a fictional sample message..."
+                  placeholder="Write your message here..."
                   className="w-full resize-y rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-amber-600 focus:ring-2 focus:ring-amber-100"
                 />
-
                 <p className="mt-1 text-right text-xs text-slate-400">
-                  {form.message.length}/500
+                  {form.message.length}/2000
                 </p>
               </div>
 
               <p className="text-xs leading-5 text-slate-500">
-                This is a local frontend demonstration. Do not enter real names,
-                email addresses, phone numbers, passwords, OTPs, PINs, account
-                numbers or financial details.
+                Do not include passwords, OTPs, PINs, card details or other
+                sensitive banking information in this form.
               </p>
 
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-600 px-6 py-3.5 font-semibold text-white transition hover:bg-amber-700"
+                disabled={loading}
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-600 px-6 py-3.5 font-semibold text-white transition hover:bg-amber-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                <Send size={18} />
-                Run Form Demo
+                {loading ? (
+                  <>
+                    <Loader2 size={19} className="animate-spin" />
+                    Submitting...
+                  </>
+                ) : (
+                  <>
+                    <Send size={18} />
+                    Submit Enquiry
+                  </>
+                )}
               </button>
             </form>
           </div>
         </div>
       </section>
 
+      {/* FAQs */}
       <section className="px-6 py-20 md:py-24">
         <div className="mx-auto max-w-4xl">
           <div className="mb-12 text-center">
             <p className="mb-4 font-semibold uppercase tracking-widest text-amber-600">
-              Project Information
+              Need More Information?
             </p>
 
             <h2 className="text-3xl font-bold text-[#071b33] md:text-4xl">
@@ -328,7 +462,7 @@ export default function Contact() {
             </h2>
 
             <p className="mt-4 leading-7 text-slate-600">
-              Information about this educational software project.
+              Here are some common banking-related questions.
             </p>
           </div>
 
